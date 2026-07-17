@@ -450,7 +450,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
             >
               Đăng nhập tài khoản Quản trị viên / Học viên
             </button>
-            <span className="block text-[10px] text-slate-500 mt-2">Dự án công nghệ giáo dục Việt Hàn</span>
+            <span className="block text-[10px] text-slate-500 mt-2">Dự án công nghệ giáo dục Đại học Đà Nẵng</span>
           </div>
         </div>
       </footer>
