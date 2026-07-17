@@ -1,0 +1,6 @@
+{
+  "name": "FocusGlow",
+  "description": "ADHD neurofeedback simulation dashboard and garden companion. Designed to support focus, task-management, and calming visual cues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
