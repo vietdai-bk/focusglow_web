@@ -329,14 +329,18 @@ app.post('/api/admin/reset-password', async (req, res) => {
   }
 });
 
-// Serve static files in production
-if (process.env.NODE_ENV === 'production') {
+// Serve static files in production (only when NOT on Vercel, as Vercel serves static files natively)
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
   app.use(express.static(path.join(__dirname, 'dist')));
   app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'dist', 'index.html'));
   });
 }
 
-app.listen(port, () => {
-  console.log(`[Express Backend] Server is running on port ${port}`);
-});
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`[Express Backend] Server is running on port ${port}`);
+  });
+}
