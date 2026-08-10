@@ -92,6 +92,9 @@ export default function MathRush({ onComplete, isPaused }: GameComponentProps) {
       setTimeLeft(prev => prev - 1);
     }, 1000);
 
+    return () => clearInterval(timer);
+  }, [timeLeft, isPaused, correctCount, incorrectCount, score]);
+
   // Keyboard hotkeys (1, 2, 3, 4)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
