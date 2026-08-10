@@ -163,7 +163,7 @@ export default function PetGarden({
     }
 
     setPoints(prev => Math.max(0, prev - 180));
-    setPets(prev => prev.map(p => p.id === petId ? { ...p, unlocked: true, xp: 10 } : p));
+    setPets(prev => prev.map(p => p.id === petId ? { ...p, unlocked: true, locked: false, status: 'idle', xp: 10 } : p));
     showNotification(`Chúc mừng! Bạn đã giải cứu thành công ${pet.name}! 🌟`);
   };
 
@@ -215,19 +215,16 @@ export default function PetGarden({
         {/* Compact Grid Preview - perfect for Dashboard Layout */}
         <div className="grid grid-cols-3 gap-2.5">
           {pets.map((p) => {
-            const isFeasible = !p.locked;
             return (
               <motion.div
                 key={p.id}
                 role="button"
                 tabIndex={0}
-                className={`p-3 rounded-2xl flex flex-col items-center justify-center text-center border transition-all relative overflow-hidden select-none ${
+                className={`p-3 border-2 flex flex-col items-center justify-center text-center transition-all relative overflow-hidden select-none cursor-pointer ${
                   p.locked 
-                    ? 'bg-slate-50 border-slate-100 opacity-60' 
-                    : 'bg-white border-slate-100 hover:border-sky-200'
+                    ? 'bg-slate-50 border-slate-200 opacity-60' 
+                    : 'bg-white border-slate-200 hover:border-teal-500'
                 }`}
-                whileHover={!p.locked ? { y: -2, scale: 1.02 } : {}}
-                whileTap={!p.locked ? { scale: 0.98 } : {}}
                 onClick={() => !p.locked && handleFeedPet(p.id)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -239,17 +236,17 @@ export default function PetGarden({
                 <div className="text-3xl mb-1 filter drop-shadow">
                   {p.locked ? '🔒' : p.stages[Math.min(p.stages.length - 1, p.level)]}
                 </div>
-                <div className="text-[11px] font-bold text-slate-800 tracking-tight leading-3">
+                <div className="text-[11px] font-extrabold text-slate-900 tracking-tight leading-3">
                   {p.name}
                 </div>
-                <div className="text-[9px] text-slate-400 font-medium mt-0.5">
-                  {p.locked ? 'Khóa' : `Cấp ${p.level + 1}`}
+                <div className="text-[9px] text-slate-500 font-bold mt-1">
+                  {p.locked ? 'Đang khóa' : `Cấp ${p.level + 1}`}
                 </div>
                 
                 {/* Embedded quick feed indicator */}
                 {!p.locked && p.status === 'eating' && (
-                  <div className="absolute inset-0 bg-emerald-500/10 flex items-center justify-center font-bold text-[10px] text-emerald-800">
-                    Măm măm 🌱
+                  <div className="absolute inset-0 bg-emerald-100 border-2 border-emerald-400 flex items-center justify-center font-extrabold text-[10px] text-emerald-950">
+                    Đang chăm sóc 🌱
                   </div>
                 )}
               </motion.div>
@@ -257,32 +254,32 @@ export default function PetGarden({
           })}
         </div>
 
-        <div className="text-[11px] text-[#a0aec0] font-sans text-center flex items-center justify-center gap-1.5 bg-slate-50 rounded-xl py-1.5">
-          <Clover className="w-3.5 h-3.5 text-emerald-500 animate-spin" />
-          Tip: Nhấn vào thú cưng để cho ăn hạt mầm (-15đ) và tăng cấp!
+        <div className="text-[11px] text-slate-700 font-bold text-center flex items-center justify-center gap-1.5 bg-slate-100 border border-slate-200 py-2">
+          <Clover className="w-3.5 h-3.5 text-teal-600 animate-spin" />
+          Mẹo: Nhấn vào thú cưng để cho ăn hạt mầm (-15đ) và nâng cấp!
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 select-none">
       {/* 2D Isometric Garden Play Area */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-teal-50/40 to-emerald-50/30 border border-slate-200 rounded-[28px] p-5 shadow-sm">
+      <div className="relative overflow-hidden bg-emerald-50/50 border-2 border-slate-200 p-5">
         <div className="flex justify-between items-start mb-4 z-10 relative">
           <div>
-            <h3 className="font-bold text-base text-slate-800">Khu vườn Thần Kỳ 3D</h3>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
-              Thú cưng nhảy nhót tràn đầy năng lượng trên đất bay 3D dựa theo mức độ tập trung của bạn! Có rào gỗ bảo vệ, thảm cỏ mịn và thác nước xanh kỳ ảo.
+            <h3 className="font-extrabold text-base text-slate-900">Khu Vườn Thần Kỳ 3D</h3>
+            <p className="text-xs text-slate-600 mt-1 font-bold">
+              Thú cưng tương tác sinh động theo mức độ tập trung của bạn!
             </p>
           </div>
           {/* Wave feedback badge */}
-          <div className={`px-3 py-1.5 rounded-2xl border text-xs font-semibold flex items-center gap-1.5 shadow-sm bg-white ${
-            currentState === 'Deep Focus' ? 'border-purple-200 text-purple-700' :
-            currentState === 'Focusing' ? 'border-teal-200 text-teal-700' :
-            currentState === 'Neutral' ? 'border-slate-200 text-slate-700' : 'border-rose-200 text-rose-700'
+          <div className={`px-3 py-1.5 border-2 text-xs font-extrabold flex items-center gap-1.5 bg-white ${
+            currentState === 'Deep Focus' ? 'border-purple-300 text-purple-950' :
+            currentState === 'Focusing' ? 'border-teal-300 text-teal-950' :
+            currentState === 'Neutral' ? 'border-slate-300 text-slate-900' : 'border-rose-300 text-rose-950'
           }`}>
-            <Sparkles className="w-3.5 h-3.5 text-teal-500" />
+            <Sparkles className="w-3.5 h-3.5 text-teal-600" />
             Vườn 3D: {currentState === 'Deep Focus' ? 'Hoạt náo cực đỉnh' : currentState === 'Distracted' ? 'Thú ngủ say' : 'Thú thư giãn'}
           </div>
         </div>
@@ -291,7 +288,7 @@ export default function PetGarden({
         <AnimatePresence>
           {activeNotification && (
             <motion.div 
-              className="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white font-medium text-xs rounded-full px-4 py-1.5 z-30 shadow-md flex items-center gap-1.5"
+              className="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white font-extrabold text-xs border-2 border-slate-950 px-4 py-1.5 z-30 flex items-center gap-1.5"
               initial={{ opacity: 0, y: -20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.9 }}
@@ -302,8 +299,8 @@ export default function PetGarden({
           )}
         </AnimatePresence>
 
-        {/* Improved 3D Isometric Floating block Sandbox - Aspect ratio locked to match viewBox precisely and prevent coordinate drift */}
-        <div className="w-full aspect-[480/250] rounded-2xl relative bg-linear-gradient-to-b from-sky-100/10 to-teal-900/5 border border-slate-200/40 shadow-inner overflow-hidden flex items-center justify-center max-w-4xl mx-auto">
+        {/* Improved 3D Isometric Floating block Sandbox */}
+        <div className="w-full aspect-[480/250] relative bg-linear-gradient-to-b from-sky-100/10 to-teal-900/5 border-2 border-slate-300 overflow-hidden flex items-center justify-center max-w-4xl mx-auto">
           
           {/* Clouds drifting around the floating block island */}
           <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden opacity-60">
@@ -616,10 +613,10 @@ export default function PetGarden({
                     {/* Emotion and activity speech bubble bubbles */}
                     {emotionBubble && (
                       <motion.span 
-                        className={`absolute -top-3.5 -right-2 text-[10px] font-bold px-1.5 py-0.5 rounded-full border shadow-xs pointer-events-none flex items-center justify-center ${
+                        className={`absolute -top-3.5 -right-2 text-[10px] font-extrabold px-1.5 py-0.5 border-2 shadow-xs pointer-events-none flex items-center justify-center ${
                           emotionBubble === "💤" 
-                            ? "bg-slate-100/90 text-slate-500 border-slate-200 animate-pulse text-[9px]" 
-                            : "bg-white/95 text-pink-600 border-pink-100 animate-bounce"
+                            ? "bg-slate-100 text-slate-700 border-slate-300 text-[9px]" 
+                            : "bg-white text-pink-700 border-pink-300"
                         }`}
                         animate={{ y: [-1, -4, -1] }}
                         transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut" }}
@@ -630,14 +627,14 @@ export default function PetGarden({
                   </div>
 
                   {/* Dynamic Patient Name tag */}
-                  <span className="text-[8px] sm:text-[10px] font-bold text-slate-800 bg-white/95 backdrop-blur-xs px-1.5 py-0.5 rounded-full border border-teal-100 shadow-sm mt-1 z-10 transition-colors group-hover:border-teal-300">
+                  <span className="text-[8px] sm:text-[10px] font-extrabold text-slate-900 bg-white px-1.5 py-0.5 border-2 border-teal-300 mt-1 z-10">
                     {p.name}
-                    <span className="text-slate-400 font-normal pl-1">lv.{p.level + 1}</span>
+                    <span className="text-slate-600 font-bold pl-1">lv.{p.level + 1}</span>
                   </span>
                   
                   {/* Visual Level XP mini indicator */}
-                  <div className="w-10 sm:w-12 h-0.5 sm:h-1 bg-slate-200 rounded-full mt-1 overflow-hidden z-20 shadow-inner">
-                    <div className="bg-gradient-to-r from-teal-400 to-teal-600 h-full transition-all duration-500" style={{ width: `${p.xp}%` }}></div>
+                  <div className="w-10 sm:w-12 h-1 bg-slate-200 border border-slate-300 mt-1 overflow-hidden z-20">
+                    <div className="bg-teal-600 h-full transition-all duration-500" style={{ width: `${p.xp}%` }}></div>
                   </div>
                 </motion.div>
               </motion.div>
@@ -647,7 +644,7 @@ export default function PetGarden({
       </div>
 
       {/* Main Grid View of Pets for full stats/unlocks */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 select-none">
         {pets.map((p) => {
           const s = Math.min(p.stages.length - 1, p.level);
           const activeEmoji = p.locked ? '🔒' : p.stages[s];
@@ -655,46 +652,46 @@ export default function PetGarden({
           return (
             <div 
               key={p.id}
-              className={`p-5 rounded-[24px] border transition-all duration-305 flex flex-col justify-between shadow-sm ${
+              className={`p-5 border-2 transition-all flex flex-col justify-between ${
                 p.locked 
-                  ? 'bg-slate-50 border-slate-200/65 opacity-70' 
-                  : 'bg-white border-slate-200 hover:shadow-md'
+                  ? 'bg-slate-50 border-slate-200 opacity-70' 
+                  : 'bg-white border-slate-200 hover:border-teal-500'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className={`text-4xl filter drop-shadow select-none h-14 w-14 rounded-2xl flex items-center justify-center ${p.color}`}>
+                  <div className={`text-4xl filter drop-shadow select-none h-14 w-14 border-2 border-slate-300 flex items-center justify-center ${p.color}`}>
                     {activeEmoji}
                   </div>
                   {p.locked ? (
-                    <div className="bg-slate-100 text-slate-500 rounded-full text-[10px] px-2.5 py-1 font-bold flex items-center gap-1">
-                      <Lock className="w-3 h-3" /> CHƯA MỞ KHÓA
+                    <div className="bg-slate-200 text-slate-700 text-[10px] px-2.5 py-1 font-extrabold flex items-center gap-1">
+                      <Lock className="w-3 h-3" /> ĐANG KHÓA
                     </div>
                   ) : (
-                    <div className="bg-emerald-50 text-emerald-800 border border-emerald-100/60 rounded-full text-[10px] px-2.5 py-1 font-bold">
+                    <div className="bg-emerald-100 text-emerald-950 border border-emerald-300 text-[10px] px-2.5 py-1 font-extrabold">
                       {stageNames[Math.min(3, p.level)]} (Cấp {p.level + 1})
                     </div>
                   )}
                 </div>
 
-                <h4 className="font-bold text-slate-800 leading-tight">{p.name}</h4>
-                <p className="text-xs text-slate-400 mt-1 h-12 leading-normal font-medium">
+                <h4 className="font-extrabold text-slate-900 leading-tight text-sm">{p.name}</h4>
+                <p className="text-xs text-slate-600 mt-1 h-12 leading-normal font-bold">
                   {p.description}
                 </p>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-slate-100">
+              <div className="mt-4 pt-4 border-t-2 border-slate-100">
                 {!p.locked ? (
                   <div className="space-y-3">
-                    <div className="flex justify-between items-center text-xs font-semibold font-sans">
-                      <span className="text-slate-400">Tiến trình tăng cấp</span>
-                      <span className="font-bold text-slate-700">{Math.round(p.xp)} / 100 XP</span>
+                    <div className="flex justify-between items-center text-xs font-bold">
+                      <span className="text-slate-500">Tiến trình tăng cấp</span>
+                      <span className="font-extrabold text-slate-900">{Math.round(p.xp)} / 100 XP</span>
                     </div>
                     
                     {/* Progress Track */}
-                    <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5">
+                    <div className="h-2.5 bg-slate-100 border border-slate-300 overflow-hidden p-0.5">
                       <motion.div 
-                        className="bg-teal-500 h-full rounded-full" 
+                        className="bg-teal-600 h-full" 
                         initial={{ width: 0 }}
                         animate={{ width: `${p.xp}%` }}
                         transition={{ duration: 0.6 }}
@@ -704,25 +701,25 @@ export default function PetGarden({
                     <button
                       id={`feed-btn-${p.id}`}
                       onClick={() => handleFeedPet(p.id)}
-                      className="w-full text-xs font-bold py-2.5 px-4 rounded-xl text-teal-850 bg-teal-50 hover:bg-teal-100 hover:text-teal-900 transition-all flex items-center justify-center gap-1.5"
+                      className="w-full text-xs font-extrabold py-2.5 px-4 text-teal-950 bg-teal-100 border-2 border-teal-300 hover:bg-teal-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       🌱 Gieo mầm hạt giống (-15 đ)
                     </button>
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <div className="text-xs text-slate-400 flex items-center gap-1 justify-center py-1 font-medium">
-                      <TrendingUp className="w-3.5 h-3.5 text-teal-500" />
-                      Thu hoạch điểm tập trung để giải cứu
+                    <div className="text-xs text-slate-500 flex items-center gap-1 justify-center py-1 font-bold">
+                      <TrendingUp className="w-3.5 h-3.5 text-teal-600" />
+                      Tích lũy điểm tập trung để giải cứu
                     </div>
                     <button
                       id={`unlock-btn-${p.id}`}
                       onClick={() => handleUnlockPet(p.id)}
                       disabled={points < 180}
-                      className={`w-full text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all ${
+                      className={`w-full text-xs font-extrabold py-2.5 px-4 flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         points >= 180
-                          ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300'
-                          : 'bg-slate-100 text-slate-300 cursor-not-allowed'
+                          ? 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400'
+                          : 'bg-slate-100 text-slate-400 border-2 border-slate-200 cursor-not-allowed'
                       }`}
                     >
                       🌟 Giải cứu ngay (-180 đ)

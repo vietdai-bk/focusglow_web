@@ -84,24 +84,24 @@ export default function TasksTab({
   const progressRatio = tasks.length ? (doneCount / tasks.length) * 100 : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 select-none">
       {/* Progression streak bar card */}
-      <div className="bg-white rounded-3xl p-6 border border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div className="bg-white p-6 border-2 border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="font-bold text-slate-800 text-base">Tiến độ kế hoạch</h3>
-          <p className="text-xs text-slate-400">
-            Duy trì hoàn thành các nhiệm vụ nhỏ giúp tạo đà dopamin giúp não bộ thoải mái.
+          <h3 className="font-extrabold text-slate-900 text-base">Tiến Độ Rèn Luyện Kế Hoạch</h3>
+          <p className="text-xs text-slate-600 font-bold">
+            Hoàn thành từng mục nhỏ sẽ kích thích cảm giác chinh phục giúp duy trì tập trung.
           </p>
         </div>
         
         <div className="w-full sm:w-72 space-y-2">
-          <div className="flex justify-between text-xs font-bold text-slate-500">
+          <div className="flex justify-between text-xs font-bold text-slate-700">
             <span>Tiến trình hoàn tất</span>
             <span>{doneCount} / {tasks.length} ({Math.round(progressRatio)}%)</span>
           </div>
-          <div className="h-3.5 w-full bg-slate-100 rounded-full overflow-hidden p-0.5">
+          <div className="h-3.5 w-full bg-slate-100 border border-slate-300 p-0.5">
             <motion.div 
-              className="bg-emerald-500 h-full rounded-full"
+              className="bg-teal-600 h-full"
               initial={{ width: 0 }}
               animate={{ width: `${progressRatio}%` }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -113,27 +113,27 @@ export default function TasksTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Form column to add plans */}
         <div className="lg:col-span-5">
-          <form onSubmit={handleAddTask} className="bg-white rounded-[24px] p-6 border border-slate-200 shadow-sm space-y-4">
-            <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5 border-b border-slate-100 pb-3">
+          <form onSubmit={handleAddTask} className="bg-white p-6 border-2 border-slate-200 space-y-4">
+            <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5 border-b-2 border-slate-100 pb-3">
               <Plus className="w-4.5 h-4.5 text-teal-600" /> Tạo nhiệm vụ mới
             </h3>
 
             {/* Title input */}
             <div className="space-y-1">
-              <label htmlFor="task-name-input" className="text-xs text-slate-500 font-bold block">Tên nhiệm vụ</label>
+              <label htmlFor="task-name-input" className="text-xs text-slate-700 font-bold block">Tên nhiệm vụ</label>
               <input
                 id="task-name-input"
                 type="text"
                 placeholder="Ví dụ: Đọc sách 10 phút, hít thở..."
                 value={newTaskName}
                 onChange={e => setNewTaskName(e.target.value)}
-                className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 focus:bg-teal-50/10 transition-all text-slate-800"
+                className="w-full text-xs py-2.5 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 text-slate-800"
               />
             </div>
 
             {/* Category toggle */}
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-bold block">Phân mục ADHD</label>
+              <label className="text-xs text-slate-700 font-bold block">Phân loại bài tập</label>
               <div className="grid grid-cols-3 gap-2">
                 {categories.map((cat) => (
                   <button
@@ -141,10 +141,10 @@ export default function TasksTab({
                     id={`cat-btn-${cat.id.toLowerCase()}`}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id as any)}
-                    className={`text-[10px] font-bold py-2 rounded-xl border text-center transition-all ${
+                    className={`text-[10px] font-extrabold py-2 border-2 text-center transition-all cursor-pointer ${
                       selectedCategory === cat.id
-                        ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                        ? 'bg-teal-700 text-white border-teal-800'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     {cat.id === 'Focus' ? 'Tập trung 🎯' : cat.id === 'Routine' ? 'Thói quen 🗓️' : 'Sức khỏe 🥗'}
@@ -155,9 +155,9 @@ export default function TasksTab({
 
             {/* Rating XP points slider */}
             <div className="space-y-1">
-              <div className="flex justify-between text-xs font-bold text-slate-500">
-                <label htmlFor="task-points-slider">Dopamine điểm thưởng</label>
-                <span className="text-teal-605 font-bold font-mono text-teal-650">+{newTaskPts} points</span>
+              <div className="flex justify-between text-xs font-bold text-slate-700">
+                <label htmlFor="task-points-slider">Điểm thưởng hoàn thành</label>
+                <span className="text-amber-800 font-extrabold">+{newTaskPts} điểm</span>
               </div>
               <input
                 id="task-points-slider"
@@ -167,13 +167,13 @@ export default function TasksTab({
                 step="5"
                 value={newTaskPts}
                 onChange={e => setNewTaskPts(parseInt(e.target.value))}
-                className="w-full h-1 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-teal-600"
+                className="w-full h-1.5 bg-slate-200 appearance-none cursor-pointer accent-teal-600"
               />
             </div>
 
             {/* Emoji Quick selector */}
             <div className="space-y-1">
-              <label className="text-xs text-slate-500 font-bold block">Biểu tượng gợi nhắc</label>
+              <label className="text-xs text-slate-700 font-bold block">Biểu tượng bài tập</label>
               <div className="flex flex-wrap gap-2">
                 {emojis.map((em) => (
                   <button
@@ -181,10 +181,10 @@ export default function TasksTab({
                     id={`emoji-btn-${em}`}
                     type="button"
                     onClick={() => setSelectedEmoji(em)}
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-lg border transition-all ${
+                    className={`w-8 h-8 flex items-center justify-center text-lg border-2 transition-all cursor-pointer ${
                       selectedEmoji === em
-                        ? 'border-teal-500 bg-teal-50 scale-110 shadow-xs'
-                        : 'border-slate-100 bg-white hover:bg-slate-50 hover:border-slate-200'
+                        ? 'border-teal-600 bg-teal-50'
+                        : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}
                   >
                     {em}
@@ -196,40 +196,40 @@ export default function TasksTab({
             <button
               id="add-task-submit-btn"
               type="submit"
-              className="w-full bg-teal-600 text-white rounded-xl text-xs font-bold py-2.5 hover:bg-teal-700 transition-all flex items-center justify-center gap-1.5 shadow-sm mt-2"
+              className="w-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold py-3 transition-all flex items-center justify-center gap-1.5 mt-2 cursor-pointer"
             >
-              <Plus className="w-4 h-4" /> Thêm kế hoạch rèn luyện
+              <Plus className="w-4 h-4" /> Thêm Nhiệm Vụ Mới
             </button>
           </form>
 
           {/* Attention guidance */}
-          <div className="bg-teal-50/60 border border-teal-100 rounded-[24px] p-5 text-xs text-teal-800 space-y-2 mt-4">
-            <div className="flex items-center gap-1.5 font-bold text-teal-900">
-              <AlertCircle className="w-4 h-4 text-teal-600" /> Mẹo duy trì Dopamine (ADHD)
+          <div className="bg-teal-50 border-2 border-teal-200 p-5 text-xs text-teal-950 space-y-2 mt-4">
+            <div className="flex items-center gap-1.5 font-extrabold text-teal-950">
+              <AlertCircle className="w-4 h-4 text-teal-700" /> Nguyên Tắc Chia Nhỏ Mục Tiêu
             </div>
-            <p className="leading-relaxed">
-              Phân tách công việc của bạn thành những mốc cực bé (Micro-steps). Nhận thưởng XP ngay sau mỗi lần tick xanh giúp tái lập mạch hăng say một cách tự nhiên!
+            <p className="leading-relaxed font-bold">
+              Chia nhỏ công việc thành từng bước thực hiện ngắn giúp học viên giảm cảm giác áp lực và dễ dàng duy trì nhịp rèn luyện.
             </p>
           </div>
         </div>
 
         {/* Right list column */}
-        <div className="lg:col-span-7 bg-white rounded-[24px] p-6 border border-slate-200 shadow-sm">
-          <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-              <Calendar className="w-4.5 h-4.5 text-teal-600" /> Nhiệm vụ rèn luyện đã giao
+        <div className="lg:col-span-7 bg-white p-6 border-2 border-slate-200">
+          <div className="flex justify-between items-center mb-4 border-b-2 border-slate-100 pb-3">
+            <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+              <Calendar className="w-4.5 h-4.5 text-teal-600" /> Danh sách nhiệm vụ
             </h3>
-            <span className="text-xs text-slate-400 font-semibold uppercase font-mono tracking-wider">
-              Danh sách ({tasks.length})
+            <span className="text-xs text-slate-600 font-extrabold tracking-wider">
+              Tổng số ({tasks.length})
             </span>
           </div>
 
           <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
             <AnimatePresence initial={false}>
               {tasks.length === 0 ? (
-                <div className="text-center py-10 text-slate-400 space-y-2">
-                  <Sparkles className="w-8 h-8 mx-auto text-teal-200 animate-pulse" />
-                  <p className="text-xs font-medium">Bảng nhiệm vụ trống. Hãy lên kế hoạch nhỏ nhé!</p>
+                <div className="text-center py-10 text-slate-500 space-y-2">
+                  <Sparkles className="w-8 h-8 mx-auto text-teal-300 animate-pulse" />
+                  <p className="text-xs font-bold">Chưa có nhiệm vụ nào. Hãy thêm bài tập mới ở cột bên trái!</p>
                 </div>
               ) : (
                 tasks.map((task) => (
@@ -245,10 +245,10 @@ export default function TasksTab({
                         handleToggleTask(task.id);
                       }
                     }}
-                    className={`p-4 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
+                    className={`p-4 border-2 flex items-center justify-between cursor-pointer transition-all ${
                       task.done 
-                        ? 'bg-emerald-50/50 border-emerald-100 text-emerald-800' 
-                        : 'bg-slate-50 border-slate-200/60 hover:bg-slate-100/60 hover:border-slate-300 text-slate-700'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-950' 
+                        : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-800'
                     }`}
                     initial={{ opacity: 0, height: 0, y: 15 }}
                     animate={{ opacity: 1, height: 'auto', y: 0 }}
@@ -256,24 +256,24 @@ export default function TasksTab({
                     transition={{ duration: 0.2 }}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                      <div className={`w-5 h-5 border-2 flex items-center justify-center shrink-0 transition-all ${
                         task.done 
-                          ? 'bg-emerald-500 border-emerald-500 text-white scale-105' 
-                          : 'border-slate-300'
+                          ? 'bg-emerald-600 border-emerald-600 text-white' 
+                          : 'border-slate-400 bg-white'
                       }`}>
-                        {task.done && <CheckCircle2 className="w-4.5 h-4.5 stroke-[3]" />}
+                        {task.done && <CheckCircle2 className="w-4 h-4 stroke-[3]" />}
                       </div>
 
-                      <span className="text-2xl filter drop-shadow-sm select-none shrink-0">{task.icon}</span>
+                      <span className="text-2xl select-none shrink-0">{task.icon}</span>
 
                       <div>
-                        <span className={`text-xs font-bold leading-none ${task.done ? 'line-through text-emerald-600/70' : 'text-slate-800'}`}>
+                        <span className={`text-xs font-extrabold leading-none ${task.done ? 'line-through text-emerald-800/70' : 'text-slate-900'}`}>
                           {task.name}
                         </span>
                         <div className="flex gap-2 items-center mt-1">
-                          <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
-                            task.category === 'Focus' ? 'bg-purple-100 text-purple-700' :
-                            task.category === 'Routine' ? 'bg-teal-50 text-teal-700 font-semibold' : 'bg-emerald-100 text-emerald-750'
+                          <span className={`text-[9px] font-bold px-1.5 py-0.5 border ${
+                            task.category === 'Focus' ? 'bg-purple-100 text-purple-900 border-purple-300' :
+                            task.category === 'Routine' ? 'bg-teal-100 text-teal-900 border-teal-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'
                           }`}>
                             {task.category === 'Focus' ? 'Tập trung' : task.category === 'Routine' ? 'Thói quen' : 'Sức khỏe'}
                           </span>
@@ -283,19 +283,19 @@ export default function TasksTab({
 
                     <div className="flex items-center gap-2">
                       {task.done ? (
-                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">
-                          ✓ Xong
+                        <span className="text-[10px] font-extrabold text-emerald-900 bg-emerald-200 border border-emerald-400 px-2 py-0.5 shrink-0">
+                          ✓ Đã xong
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full shrink-0">
-                          +{task.pts} đ
+                        <span className="text-[10px] font-extrabold text-teal-900 bg-teal-100 border border-teal-300 px-2 py-0.5 shrink-0">
+                          +{task.pts} điểm
                         </span>
                       )}
 
                       <button
                         id={`delete-btn-${task.id}`}
                         onClick={(e) => handleDeleteTask(task.id, e)}
-                        className="text-slate-400 hover:text-rose-500 hover:bg-rose-50 p-1.5 rounded-md transition-all shrink-0"
+                        className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 transition-all shrink-0 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

@@ -101,13 +101,13 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
 
   return (
     <div className="space-y-6 select-none">
-      {/* 1. ADHD Environment Binaural Soundscapes */}
-      <div className="bg-white rounded-[24px] p-6 border border-slate-200 shadow-sm">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 mb-1">
-          <Volume2 className="w-4.5 h-4.5 text-teal-600" /> Nhịp nền Âm thanh hỗ trợ Tập trung
+      {/* 1. Environment Binaural Soundscapes */}
+      <div className="bg-white p-6 border-2 border-slate-200">
+        <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2 mb-1">
+          <Volume2 className="w-4.5 h-4.5 text-teal-600" /> Nhịp Âm Thanh Thư Giãn & Hỗ Trợ Tập Trung
         </h3>
-        <p className="text-xs text-slate-400 mb-6 font-medium leading-relaxed">
-          Sử dụng mạch tổng hợp âm thanh đa dải **Web Audio API** trực tiếp nội bộ trên trình duyệt của bạn để triệt tiêu xao nhãng hiệu quả.
+        <p className="text-xs text-slate-600 mb-6 font-bold leading-relaxed">
+          Tạo dải âm thanh tự nhiên giúp loại bỏ tiếng ồn xung quanh và mang lại sự yên tĩnh cho não bộ.
         </p>
 
         {/* Dynamic sound controls list */}
@@ -117,32 +117,32 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
             return (
               <div 
                 key={track.id}
-                className={`p-4 rounded-2xl border transition-all flex items-center justify-between gap-4 ${
+                className={`p-4 border-2 transition-all flex items-center justify-between gap-4 ${
                   isThisPlaying 
-                    ? 'bg-teal-50/50 border-teal-200 text-slate-800' 
-                    : 'bg-slate-50 border-slate-200/60 text-slate-700 hover:bg-slate-100/50'
+                    ? 'bg-teal-50 border-teal-300 text-slate-900' 
+                    : 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100'
                 }`}
               >
                 <div className="flex gap-3 items-start">
-                  <span className="text-2xl pt-0.5 filter drop-shadow hover:scale-115 transition-transform duration-205 shrink-0 select-none">
+                  <span className="text-2xl pt-0.5 shrink-0 select-none">
                     {track.icon}
                   </span>
                   <div className="space-y-0.5">
-                    <p className="text-xs font-bold text-slate-800">{track.name}</p>
-                    <p className="text-[11px] text-slate-500 leading-normal">{track.desc}</p>
+                    <p className="text-xs font-extrabold text-slate-900">{track.name}</p>
+                    <p className="text-[11px] text-slate-600 font-bold leading-normal">{track.desc}</p>
                   </div>
                 </div>
 
                 <button
                   id={`play-sound-btn-${track.id}`}
                   onClick={() => handleSoundToggle(track.id)}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-xs shrink-0 cursor-pointer ${
+                  className={`w-10 h-10 border-2 flex items-center justify-center transition-all shrink-0 cursor-pointer ${
                     isThisPlaying 
-                      ? 'bg-teal-600 text-white hover:bg-teal-700 font-bold' 
-                      : 'bg-white text-slate-500 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                      ? 'bg-teal-700 text-white border-teal-900 font-bold' 
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
                   }`}
                 >
-                  {isThisPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-slate-500 translate-x-0.5" />}
+                  {isThisPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-slate-700 translate-x-0.5" />}
                 </button>
               </div>
             );
@@ -152,19 +152,19 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
         {/* Global Volume Controller */}
         {isPlaying && (
           <motion.div 
-            className="bg-teal-50/40 border border-teal-100 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
+            className="bg-teal-50 border-2 border-teal-300 p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
           >
             <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-teal-600 shrink-0" />
-              <div className="text-xs text-slate-750">
-                Đang phát: <span className="font-bold text-slate-800 uppercase text-[10px]">{currentSound === 'brown' ? 'Brownian Wind' : currentSound === 'rain' ? 'Rain FX' : 'Theta Wave'}</span>
+              <Sliders className="w-4 h-4 text-teal-700 shrink-0" />
+              <div className="text-xs text-slate-800 font-bold">
+                Đang phát: <span className="font-extrabold text-slate-900 uppercase text-[10px]">{currentSound === 'brown' ? 'Tiếng gió tĩnh tâm' : currentSound === 'rain' ? 'Tiếng mưa rơi' : 'Sóng âm rèn luyện'}</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 w-full sm:w-60">
-              <VolumeX className="w-4 h-4 text-slate-400 shrink-0" />
+            <div className="flex items-center gap-3 w-full sm:w-60 font-bold">
+              <VolumeX className="w-4 h-4 text-slate-500 shrink-0" />
               <input 
                 id="synthesizer-volume-slider"
                 type="range"
@@ -172,39 +172,39 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
                 max="100"
                 value={volume}
                 onChange={e => handleVolumeChange(parseInt(e.target.value))}
-                className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600"
+                className="w-full h-1.5 bg-slate-300 appearance-none cursor-pointer accent-teal-600"
               />
-              <Volume2 className="w-4 h-4 text-teal-600 shrink-0" />
-              <span className="font-mono text-xs font-bold text-slate-700 shrink-0">{volume}%</span>
+              <Volume2 className="w-4 h-4 text-teal-700 shrink-0" />
+              <span className="text-xs font-extrabold text-slate-900 shrink-0">{volume}%</span>
             </div>
           </motion.div>
         )}
       </div>
 
       {/* 2. User Profile Setup Details */}
-      <div className="bg-white rounded-[24px] p-6 border border-slate-200 shadow-sm">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
-          <UserIcon className="w-4.5 h-4.5 text-teal-600" /> Hồ sơ Người dùng & Chỉ tiêu ADHD
+      <div className="bg-white p-6 border-2 border-slate-200">
+        <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2 mb-4 border-b-2 border-slate-100 pb-3">
+          <UserIcon className="w-4.5 h-4.5 text-teal-600" /> Hồ sơ Người dùng & Mục tiêu rèn luyện
         </h3>
 
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-6">
-          <div className="w-16 h-16 rounded-full bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 font-bold text-2xl select-none shrink-0 shadow-sm">
+          <div className="w-16 h-16 bg-teal-100 border-2 border-teal-300 flex items-center justify-center text-teal-900 font-black text-2xl select-none shrink-0">
             {getInitials(profile?.full_name)}
           </div>
           <div className="text-center sm:text-left space-y-0.5 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h4 className="font-bold text-base text-slate-800">{profile?.full_name || 'Người dùng'}</h4>
-                <p className="text-xs text-teal-800 font-semibold bg-teal-50 px-2.5 py-0.5 rounded-full inline-block mt-1">
-                  Chuẩn đoán ADHD - {profile?.adhd_type || 'Thể Inattentive'}
+                <h4 className="font-extrabold text-base text-slate-900">{profile?.full_name || 'Người dùng'}</h4>
+                <p className="text-xs text-teal-900 font-extrabold bg-teal-100 border border-teal-300 px-2.5 py-0.5 inline-block mt-1">
+                  Chương trình rèn luyện - {profile?.adhd_type || 'Tập trung chủ động'}
                 </p>
-                <p className="text-[11px] text-slate-400 font-medium mt-1">Bản ghi điện não kết nối qua Headband 14 ngày</p>
+                <p className="text-[11px] text-slate-500 font-bold mt-1">Đã đồng bộ dữ liệu rèn luyện 14 ngày</p>
               </div>
 
               {onLogout && (
                 <button
                   onClick={onLogout}
-                  className="px-4 py-2 bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 hover:text-rose-700 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer self-center sm:self-start"
+                  className="px-4 py-2 bg-rose-50 border-2 border-rose-300 text-rose-700 hover:bg-rose-100 text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer self-center sm:self-start"
                 >
                   <LogOut className="w-3.5 h-3.5" /> Đăng xuất tài khoản
                 </button>
@@ -216,65 +216,65 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
         {/* Configuration variables details */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label htmlFor="settings-focus-goal" className="text-xs text-slate-500 font-bold block">Chỉ tiêu tập trung / ngày</label>
+            <label htmlFor="settings-focus-goal" className="text-xs text-slate-700 font-bold block">Chỉ tiêu tập trung / ngày</label>
             <select
               id="settings-focus-goal"
               value={focusGoal}
               onChange={e => setFocusGoal(parseInt(e.target.value))}
-              className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 bg-white"
+              className="w-full text-xs py-2.5 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 bg-white font-bold text-slate-900"
             >
-              <option value="30">30 phút (Nhẹ nhàng)</option>
-              <option value="45">45 phút (Gợi ý dải trung)</option>
-              <option value="60">60 phút (Trưởng thành tích cực)</option>
-              <option value="90">90 phút (Thành thục rèn luyện)</option>
+              <option value="30">30 phút (Mức khởi động)</option>
+              <option value="45">45 phút (Mức tiêu chuẩn)</option>
+              <option value="60">60 phút (Mức nâng cao)</option>
+              <option value="90">90 phút (Mức chuyên sâu)</option>
             </select>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="settings-reminder-interval" className="text-xs text-slate-500 font-bold block">Thời gian nhắc nhở phiên hở</label>
+            <label htmlFor="settings-reminder-interval" className="text-xs text-slate-700 font-bold block">Thời gian nhắc nhở giờ nghỉ</label>
             <select
               id="settings-reminder-interval"
               value={reminderInterval}
               onChange={e => setReminderInterval(parseInt(e.target.value))}
-              className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 bg-white"
+              className="w-full text-xs py-2.5 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 bg-white font-bold text-slate-900"
             >
-              <option value="3">Mỗi 3 phút (Tần suất bám sát)</option>
-              <option value="5">Mỗi 5 phút (Yên tĩnh ổn định)</option>
-              <option value="10">Mỗi 10 phút (Kiểm soát tự động)</option>
-              <option value="0">Không bao giờ</option>
+              <option value="3">Mỗi 3 phút (Nhắc liên tục)</option>
+              <option value="5">Mỗi 5 phút (Nhắc ổn định)</option>
+              <option value="10">Mỗi 10 phút (Thư thả)</option>
+              <option value="0">Tắt nhắc nhở</option>
             </select>
           </div>
         </div>
 
         {/* Change Password Section */}
-        <div className="border-t border-slate-100 pt-5 mt-5">
-          <h4 className="font-bold text-slate-800 text-xs flex items-center gap-1.5 mb-3">
+        <div className="border-t-2 border-slate-100 pt-5 mt-5">
+          <h4 className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 mb-3">
             <Lock className="w-4 h-4 text-teal-600" /> Thay đổi mật khẩu tài khoản
           </h4>
           
           <form onSubmit={handleChangePassword} className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
             <div className="space-y-1 sm:col-span-1">
-              <label htmlFor="settings-new-password" className="text-[10px] text-slate-400 font-bold block">Mật khẩu mới</label>
+              <label htmlFor="settings-new-password" className="text-[10px] text-slate-600 font-bold block">Mật khẩu mới</label>
               <input
                 id="settings-new-password"
                 type="password"
                 value={newPassword}
                 onChange={e => setNewPassword(e.target.value)}
                 placeholder="Tối thiểu 6 ký tự..."
-                className="w-full text-xs py-2 px-3 rounded-xl border border-slate-200 outline-none focus:border-teal-400 bg-white"
+                className="w-full text-xs py-2 px-3 border-2 border-slate-200 outline-none focus:border-teal-600 bg-white text-slate-900 font-bold"
                 required
                 minLength={6}
               />
             </div>
             <div className="space-y-1 sm:col-span-1">
-              <label htmlFor="settings-confirm-password" className="text-[10px] text-slate-400 font-bold block">Xác nhận mật khẩu</label>
+              <label htmlFor="settings-confirm-password" className="text-[10px] text-slate-600 font-bold block">Xác nhận mật khẩu</label>
               <input
                 id="settings-confirm-password"
                 type="password"
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 placeholder="Nhập lại mật khẩu..."
-                className="w-full text-xs py-2 px-3 rounded-xl border border-slate-200 outline-none focus:border-teal-400 bg-white"
+                className="w-full text-xs py-2 px-3 border-2 border-slate-200 outline-none focus:border-teal-600 bg-white text-slate-900 font-bold"
                 required
                 minLength={6}
               />
@@ -283,15 +283,15 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
               id="settings-change-password-submit"
               type="submit"
               disabled={isUpdating}
-              className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold py-2 px-3 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs h-[36px]"
+              className="w-full bg-teal-700 hover:bg-teal-800 text-white border-2 border-teal-900 text-xs font-extrabold py-2 px-3 transition-all flex items-center justify-center gap-1.5 cursor-pointer h-[36px]"
             >
               {isUpdating ? 'Đang cập nhật...' : 'Đổi mật khẩu'}
             </button>
           </form>
           
           {pwdMessage && (
-            <p className={`text-[10px] font-semibold mt-2.5 ${
-              pwdMessage.type === 'success' ? 'text-emerald-600' : 'text-rose-600'
+            <p className={`text-[10px] font-extrabold mt-2.5 ${
+              pwdMessage.type === 'success' ? 'text-emerald-700' : 'text-rose-700'
             }`}>
               {pwdMessage.text}
             </p>
@@ -299,21 +299,21 @@ export default function SettingsTab({ profile, onLogout }: SettingsTabProps) {
         </div>
       </div>
 
-      {/* 3. FocusGlow EEG Connectivity status */}
-      <div className="bg-slate-50 border border-slate-200 p-5 rounded-[24px] flex justify-between items-center shadow-xs">
+      {/* 3. EEG Connectivity status */}
+      <div className="bg-slate-50 border-2 border-slate-200 p-5 flex justify-between items-center">
         <div className="flex gap-3 items-center">
           <div className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-teal-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full bg-teal-400 opacity-75"></span>
+            <span className="relative inline-flex h-3 w-3 bg-teal-600"></span>
           </div>
           <div>
-            <h4 className="font-bold text-xs text-slate-800 leading-none">FocusGlow Headband v2</h4>
-            <span className="text-[10px] text-slate-400 font-medium mt-1 block">Kết nối không dây bluetooth · Pin 87% khả dụng</span>
+            <h4 className="font-extrabold text-xs text-slate-900 leading-none">Thiết Bị Cảm Biến FocusGlow</h4>
+            <span className="text-[10px] text-slate-600 font-bold mt-1 block">Trạng thái: Đã kết nối bluetooth · Pin 87%</span>
           </div>
         </div>
 
-        <span className="text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-100 rounded-lg px-2.5 py-1">
-          ĐÃ LIÊN KẾT ĐỈNH SÓNG
+        <span className="text-[10px] font-extrabold text-teal-950 bg-teal-100 border border-teal-300 px-2.5 py-1">
+          ĐÃ KẾT NỐI SẴN SÀNG
         </span>
       </div>
     </div>

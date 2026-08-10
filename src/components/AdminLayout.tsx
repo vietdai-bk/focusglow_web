@@ -185,53 +185,53 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
         return (
           <div className="space-y-6">
-            {/* Grid stats */}
+            {/* Top Stat Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">Tổng số tài khoản</p>
-                  <p className="text-2xl font-bold font-mono text-slate-800 tracking-tight mt-1">
+                  <p className="text-xs text-slate-600 font-extrabold uppercase tracking-wider">Tổng Học Viên</p>
+                  <p className="text-2xl font-black text-teal-800 tracking-tight mt-1">
                     {loadingStats ? <Loader2 className="w-5 h-5 animate-spin text-teal-600" /> : stats.totalUsers}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full font-bold mt-3 self-start">
-                  <Users className="w-3.5 h-3.5" /> Quản lý người dùng
+                <span className="inline-flex items-center gap-1 text-[10px] text-teal-900 bg-teal-100 border border-teal-300 px-2.5 py-1 font-extrabold mt-3 self-start">
+                  <Users className="w-3.5 h-3.5" /> Học viên đang hoạt động
                 </span>
               </div>
 
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">Tài khoản Quản trị</p>
-                  <p className="text-2xl font-bold font-mono text-purple-650 text-purple-650 tracking-tight mt-1">
+                  <p className="text-xs text-slate-600 font-extrabold uppercase tracking-wider">Tài Khoản Quản Trị</p>
+                  <p className="text-2xl font-black text-purple-800 tracking-tight mt-1">
                     {loadingStats ? <Loader2 className="w-5 h-5 animate-spin text-purple-600" /> : stats.adminCount}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full font-bold mt-3 self-start">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Quyền tối cao
+                <span className="inline-flex items-center gap-1 text-[10px] text-purple-900 bg-purple-100 border border-purple-300 px-2.5 py-1 font-extrabold mt-3 self-start">
+                  <ShieldCheck className="w-3.5 h-3.5" /> Quyền Quản Trị
                 </span>
               </div>
 
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">Tổng Dopamine Points</p>
-                  <p className="text-2xl font-bold font-mono text-amber-700 tracking-tight mt-1">
-                    {loadingStats ? <Loader2 className="w-5 h-5 animate-spin text-amber-600" /> : `${stats.totalPoints}đ`}
+                  <p className="text-xs text-slate-600 font-extrabold uppercase tracking-wider">Tổng Điểm Thưởng Tích Lũy</p>
+                  <p className="text-2xl font-black text-amber-800 tracking-tight mt-1">
+                    {loadingStats ? <Loader2 className="w-5 h-5 animate-spin text-amber-600" /> : `${stats.totalPoints} điểm`}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full font-bold mt-3 self-start">
-                  <Star className="w-3.5 h-3.5 fill-amber-500/25" /> Hệ sinh thái Focus
+                <span className="inline-flex items-center gap-1 text-[10px] text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-1 font-extrabold mt-3 self-start">
+                  <Star className="w-3.5 h-3.5 fill-amber-500" /> Hệ thống rèn luyện
                 </span>
               </div>
 
-              <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">Điểm số trung bình</p>
-                  <p className="text-2xl font-bold font-mono text-indigo-650 text-indigo-600 tracking-tight mt-1">
-                    {loadingStats ? <Loader2 className="w-5 h-5 animate-spin text-indigo-600" /> : `${stats.averagePoints}đ`}
+                  <p className="text-xs text-slate-600 font-extrabold uppercase tracking-wider">Điểm Số Trung Bình</p>
+                  <p className="text-2xl font-black text-indigo-800 tracking-tight mt-1">
+                    {loadingStats ? <Loader2 className="w-5 h-5 animate-spin text-indigo-600" /> : `${stats.averagePoints} điểm`}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full font-bold mt-3 self-start">
-                  <TrendingUp className="w-3.5 h-3.5" /> Hiệu suất trung bình
+                <span className="inline-flex items-center gap-1 text-[10px] text-indigo-900 bg-indigo-100 border border-indigo-300 px-2.5 py-1 font-extrabold mt-3 self-start">
+                  <TrendingUp className="w-3.5 h-3.5" /> Mức độ hoàn thành
                 </span>
               </div>
             </div>
@@ -239,16 +239,16 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
             {/* Simulated Live Analytics Charts */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Site Traffic Line Chart */}
-              <div className="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
-                <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div className="lg:col-span-8 bg-white p-6 border-2 border-slate-200 space-y-3">
+                <div className="flex justify-between items-center border-b-2 border-slate-100 pb-3">
                   <div>
-                    <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                      <BarChart3 className="w-4.5 h-4.5 text-teal-600" /> Biểu đồ lưu lượng truy cập hệ thống
+                    <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                      <BarChart3 className="w-4.5 h-4.5 text-teal-600" /> Lưu lượng truy cập hệ thống
                     </h3>
-                    <p className="text-[10px] text-slate-400 font-medium mt-0.5">Số lượng yêu cầu API (Requests/giây) trong 24 giờ qua</p>
+                    <p className="text-[10px] text-slate-600 font-bold mt-0.5">Số lượt phản hồi hệ thống theo thời gian trong ngày</p>
                   </div>
-                  <span className="text-xs text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
-                    <Activity className="w-3.5 h-3.5 animate-pulse" /> 165 req/s
+                  <span className="text-xs text-emerald-950 bg-emerald-100 border border-emerald-300 px-2.5 py-1 font-extrabold flex items-center gap-1">
+                    <Activity className="w-3.5 h-3.5 animate-pulse text-emerald-600" /> 165 lượt/giây
                   </span>
                 </div>
 
@@ -298,11 +298,11 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
                     ))}
                   </svg>
                   {/* Chart X Labels */}
-                  <div className="flex justify-between text-[9px] text-slate-400 font-mono mt-3 px-1">
+                  <div className="flex justify-between text-[9px] text-slate-600 font-extrabold mt-3 px-1">
                     {trafficData.map((d, idx) => (
-                      <span key={idx} className="w-12 text-center select-none font-bold">
+                      <span key={idx} className="w-12 text-center select-none">
                         {d.hour}
-                        <span className="block text-[8px] text-slate-450 font-normal">{d.requests} reqs</span>
+                        <span className="block text-[8px] text-slate-500 font-bold">{d.requests} lượt</span>
                       </span>
                     ))}
                   </div>
@@ -310,22 +310,22 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
               </div>
 
               {/* Performance / Server Health Monitor */}
-              <div className="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
-                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5 border-b border-slate-100 pb-3">
-                  <Cpu className="w-4.5 h-4.5 text-purple-650 text-purple-600" /> Sức khỏe Máy chủ
+              <div className="lg:col-span-4 bg-white p-6 border-2 border-slate-200 space-y-5">
+                <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5 border-b-2 border-slate-100 pb-3">
+                  <Cpu className="w-4.5 h-4.5 text-purple-600" /> Tình Trạng Máy Chủ
                 </h3>
 
-                <div className="space-y-4">
+                <div className="space-y-4 font-bold">
                   {/* CPU load */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs font-bold text-slate-500">
+                    <div className="flex justify-between text-xs text-slate-700">
                       <span>Tải lượng CPU</span>
-                      <span className="font-mono">{cpuLoad}%</span>
+                      <span className="font-extrabold text-slate-900">{cpuLoad}%</span>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-slate-100 border border-slate-300 p-0.5">
                       <div 
-                        className={`h-full rounded-full transition-all duration-1000 ${
-                          cpuLoad > 80 ? 'bg-rose-500' : cpuLoad > 50 ? 'bg-amber-500' : 'bg-emerald-500'
+                        className={`h-full transition-all duration-1000 ${
+                          cpuLoad > 80 ? 'bg-rose-600' : cpuLoad > 50 ? 'bg-amber-500' : 'bg-emerald-600'
                         }`}
                         style={{ width: `${cpuLoad}%` }}
                       />
@@ -334,24 +334,24 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
                   {/* RAM usage */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs font-bold text-slate-500">
-                      <span>Bộ nhớ RAM (4GB)</span>
-                      <span className="font-mono">{ramUsage}%</span>
+                    <div className="flex justify-between text-xs text-slate-700">
+                      <span>Bộ nhớ RAM sử dụng</span>
+                      <span className="font-extrabold text-slate-900">{ramUsage}%</span>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${ramUsage}%` }} />
+                    <div className="h-2.5 w-full bg-slate-100 border border-slate-300 p-0.5">
+                      <div className="h-full bg-indigo-600" style={{ width: `${ramUsage}%` }} />
                     </div>
                   </div>
 
                   {/* API response latency */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs font-bold text-slate-500">
-                      <span>Độ trễ API (Ping)</span>
-                      <span className="font-mono text-emerald-600">{latency} ms</span>
+                    <div className="flex justify-between text-xs text-slate-700">
+                      <span>Tốc độ phản hồi</span>
+                      <span className="font-extrabold text-emerald-800">{latency} ms</span>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-slate-100 border border-slate-300 p-0.5">
                       <div 
-                        className="h-full bg-emerald-400 rounded-full transition-all duration-1000"
+                        className="h-full bg-emerald-600 transition-all duration-1000"
                         style={{ width: `${Math.min(100, latency * 1.6)}%` }}
                       />
                     </div>
@@ -363,56 +363,45 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
             {/* System Info & Health */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Server info */}
-              <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <Server className="w-4.5 h-4.5 text-indigo-600" /> Cấu hình cổng kết nối
+              <div className="lg:col-span-6 bg-white p-6 border-2 border-slate-200 space-y-4">
+                <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2 border-b-2 border-slate-100 pb-3">
+                  <Server className="w-4.5 h-4.5 text-indigo-600" /> Cổng dịch vụ hệ thống
                 </h3>
-                <div className="space-y-3.5 text-xs text-slate-600">
+                <div className="space-y-3.5 text-xs text-slate-700 font-bold">
                   <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Địa chỉ kết nối Backend:</span>
-                    <span className="font-mono text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">localhost:3001</span>
+                    <span>Địa chỉ cổng kết nối:</span>
+                    <span className="text-slate-900 bg-slate-100 px-2 py-0.5 border border-slate-300 font-extrabold">localhost:3001</span>
                   </div>
                   <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Phương thức xác thực:</span>
-                    <span className="font-semibold text-emerald-700">JSON Web Tokens (JWT) Bearer</span>
+                    <span>Cơ chế bảo mật xác thực:</span>
+                    <span className="text-emerald-900 bg-emerald-100 border border-emerald-300 px-2 py-0.5 font-extrabold">Mã xác thực an toàn</span>
                   </div>
                   <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Cổng kết nối Express:</span>
-                    <span className="font-mono text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">3001</span>
-                  </div>
-                  <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Môi trường hoạt động:</span>
-                    <span className="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold">Node.js Server</span>
+                    <span>Môi trường máy chủ:</span>
+                    <span className="bg-indigo-100 text-indigo-900 border border-indigo-300 px-2 py-0.5 font-extrabold">Node.js Server</span>
                   </div>
                 </div>
               </div>
 
               {/* Database status */}
-              <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+              <div className="lg:col-span-6 bg-white p-6 border-2 border-slate-200 space-y-4">
+                <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2 border-b-2 border-slate-100 pb-3">
                   <Database className="w-4.5 h-4.5 text-teal-600" /> Cơ sở dữ liệu Supabase
                 </h3>
-                <div className="space-y-3.5 text-xs text-slate-600">
+                <div className="space-y-3.5 text-xs text-slate-700 font-bold">
                   <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Trạng thái kết nối DB:</span>
-                    <span className="flex items-center gap-1.5 font-bold text-emerald-600">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                      </span>
-                      Đang hoạt động (Online)
+                    <span>Trạng thái cơ sở dữ liệu:</span>
+                    <span className="flex items-center gap-1.5 font-extrabold text-emerald-800">
+                      <span className="w-2 h-2 bg-emerald-600 inline-block animate-ping" />
+                      Đã kết nối sẵn sàng
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Bảng quản lý dữ liệu:</span>
-                    <span className="font-mono bg-slate-50 px-2 py-0.5 rounded border border-slate-100">profiles, tasks, user_pets</span>
+                    <span>Cơ chế phân quyền dữ liệu:</span>
+                    <span className="bg-emerald-100 text-emerald-950 border border-emerald-300 px-2 py-0.5 font-extrabold">Phân quyền theo tài khoản (RLS)</span>
                   </div>
                   <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Cơ chế bảo mật dữ liệu:</span>
-                    <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold">Row Level Security (RLS)</span>
-                  </div>
-                  <div className="flex justify-between items-center py-1">
-                    <span className="font-bold">Trigger đồng bộ tự động:</span>
+                    <span>Trigger đồng bộ tự động:</span>
                     <span className="font-semibold text-teal-700">active (on_auth_user_created)</span>
                   </div>
                 </div>
@@ -426,8 +415,8 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
         return (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Control Panel Form */}
-            <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+            <div className="lg:col-span-6 bg-white p-6 border-2 border-slate-200 space-y-4">
+              <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2 border-b-2 border-slate-100 pb-3">
                 <Globe className="w-4.5 h-4.5 text-teal-600" /> Quản lý Website & Sự kiện
               </h3>
 
@@ -441,30 +430,36 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
                     value={announcement}
                     onChange={(e) => setAnnouncement(e.target.value)}
                     placeholder="Nhập thông báo hiển thị chạy chữ chạy trên màn hình của tất cả người dùng (ví dụ: Bảo trì hệ thống tối nay lúc 23:00...)"
-                    className="w-full text-xs py-3 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 focus:bg-teal-50/10 transition-all text-slate-800 bg-white"
+                    className="w-full text-xs py-3 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 font-bold text-slate-900 bg-white"
                     rows={3}
                   />
                 </div>
 
                 {/* Feature flags toggles */}
                 <div className="space-y-3.5">
-                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                  <span className="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider block">
                     Cơ chế hoạt động hệ thống
                   </span>
 
                   {/* Maintenance Mode */}
-                  <div className="flex justify-between items-center p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
+                  <div className="flex justify-between items-center p-3 border-2 border-slate-200 bg-slate-50">
                     <div>
-                      <p className="text-xs font-bold text-slate-800">Chế độ bảo trì (Maintenance Mode)</p>
-                      <p className="text-[10px] text-slate-400 leading-tight mt-0.5">Khóa quyền truy cập của User thông thường để cập nhật hệ thống.</p>
+                      <p className="text-xs font-extrabold text-slate-900">Chế độ bảo trì (Maintenance Mode)</p>
+                      <p className="text-[10px] text-slate-600 font-bold leading-tight mt-0.5">Khóa quyền truy cập của User thông thường để cập nhật hệ thống.</p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setMaintenanceMode(!maintenanceMode)}
-                      className="text-teal-600 cursor-pointer"
+                      onClick={() => {
+                        const nextMode = !maintenanceMode;
+                        setMaintenanceMode(nextMode);
+                        localStorage.setItem('focusglow_maintenance_mode', nextMode.toString());
+                        window.dispatchEvent(new Event('focusglow_maintenance_updated'));
+                        addAuditLog(`Thay đổi Chế độ bảo trì hệ thống -> ${nextMode ? 'BẬT' : 'TẮT'}`);
+                      }}
+                      className="text-teal-700 cursor-pointer"
                     >
                       {maintenanceMode ? (
-                        <ToggleRight className="w-10 h-10 text-rose-500" />
+                        <ToggleRight className="w-10 h-10 text-rose-600" />
                       ) : (
                         <ToggleLeft className="w-10 h-10 text-slate-400" />
                       )}
@@ -472,20 +467,20 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
                   </div>
 
                   {/* Double XP Event */}
-                  <div className="flex justify-between items-center p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
+                  <div className="flex justify-between items-center p-3 border-2 border-slate-200 bg-slate-50">
                     <div>
-                      <p className="text-xs font-bold text-slate-800 flex items-center gap-1">
-                        Sự kiện Nhân đôi Dopamine <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse fill-amber-400" />
+                      <p className="text-xs font-extrabold text-slate-900 flex items-center gap-1">
+                        Sự kiện Nhân đôi Dopamine <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse fill-amber-400" />
                       </p>
-                      <p className="text-[10px] text-slate-400 leading-tight mt-0.5">Nhân đôi điểm thưởng khi người dùng thực hiện các phiên tập trung.</p>
+                      <p className="text-[10px] text-slate-600 font-bold leading-tight mt-0.5">Nhân đôi điểm thưởng khi người dùng thực hiện các phiên tập trung.</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setDoubleXp(!doubleXp)}
-                      className="text-teal-600 cursor-pointer"
+                      className="text-teal-700 cursor-pointer"
                     >
                       {doubleXp ? (
-                        <ToggleRight className="w-10 h-10 text-emerald-500" />
+                        <ToggleRight className="w-10 h-10 text-emerald-600" />
                       ) : (
                         <ToggleLeft className="w-10 h-10 text-slate-400" />
                       )}
@@ -493,15 +488,15 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
                   </div>
 
                   {/* EEG Live speed interval */}
-                  <div className="flex justify-between items-center p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
+                  <div className="flex justify-between items-center p-3 border-2 border-slate-200 bg-slate-50">
                     <div>
-                      <p className="text-xs font-bold text-slate-800">Tần số đồng bộ EEG</p>
-                      <p className="text-[10px] text-slate-400 leading-tight mt-0.5">Thời gian cập nhật chỉ số điện não đồ giả lập ở Client.</p>
+                      <p className="text-xs font-extrabold text-slate-900">Tần số đồng bộ tín hiệu</p>
+                      <p className="text-[10px] text-slate-600 font-bold leading-tight mt-0.5">Thời gian cập nhật chỉ số điện não đồ giả lập ở Client.</p>
                     </div>
                     <select
                       value={eegSpeed}
                       onChange={(e) => setEegSpeed(e.target.value)}
-                      className="text-xs border border-slate-200 outline-none p-1.5 rounded-lg bg-white font-bold"
+                      className="text-xs border-2 border-slate-300 outline-none p-1.5 bg-white font-extrabold text-slate-900"
                     >
                       <option value="2">2 giây (Mặc định)</option>
                       <option value="5">5 giây</option>
@@ -512,7 +507,7 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
                 <button
                   type="submit"
-                  className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold py-2.5 transition-all shadow-sm cursor-pointer text-center"
+                  className="w-full bg-teal-700 hover:bg-teal-800 text-white border-2 border-teal-900 text-xs font-extrabold py-3 transition-all cursor-pointer text-center"
                 >
                   Lưu & Áp dụng ngay
                 </button>
@@ -520,11 +515,11 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
             </div>
 
             {/* Explanation Guide */}
-            <div className="lg:col-span-6 bg-amber-50 border border-amber-200/50 rounded-3xl p-5 text-xs text-amber-800 space-y-3">
-              <div className="flex items-center gap-1.5 font-bold text-amber-900">
-                <ShieldAlert className="w-4 h-4 text-amber-600" /> Nguyên tắc quản lý Web
+            <div className="lg:col-span-6 bg-amber-50 border-2 border-amber-300 p-5 text-xs text-amber-950 space-y-3">
+              <div className="flex items-center gap-1.5 font-extrabold text-amber-950">
+                <ShieldAlert className="w-4 h-4 text-amber-700" /> Nguyên tắc quản lý Web
               </div>
-              <div className="leading-relaxed space-y-2">
+              <div className="leading-relaxed space-y-2 font-bold text-[11px]">
                 <p>
                   <strong>Bảng thông báo hệ thống:</strong> Thông báo này sẽ hiển thị dưới dạng dải băng chữ chạy ở phía trên cùng màn hình của các tài khoản học sinh ngay khi họ đăng nhập.
                 </p>
@@ -540,15 +535,15 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
         );
       case 'logs':
         return (
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-              <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+          <div className="bg-white p-6 border-2 border-slate-200 space-y-4">
+            <div className="flex justify-between items-center border-b-2 border-slate-100 pb-3">
+              <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
                 <FileText className="w-4.5 h-4.5 text-teal-600" /> Nhật ký Hoạt động hệ thống (Audit Logs)
               </h3>
               <button
                 onClick={handleClearLogs}
                 disabled={auditLogs.length === 0}
-                className="px-3 py-1.5 bg-rose-50 border border-rose-100 text-rose-600 hover:bg-rose-100 disabled:opacity-50 font-bold rounded-xl text-xs transition-all cursor-pointer"
+                className="px-3 py-1.5 bg-rose-100 border-2 border-rose-300 text-rose-950 hover:bg-rose-200 disabled:opacity-50 font-extrabold text-xs transition-all cursor-pointer"
               >
                 Xóa nhật ký
               </button>
@@ -573,7 +568,7 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
                       <tr key={log.id} className="hover:bg-slate-50/50">
                         <td className="py-3 text-slate-450 font-mono text-slate-400">{log.timestamp}</td>
                         <td className="py-3">
-                          <span className="bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full text-[10px] font-bold">
+                          <span className="bg-purple-100 text-purple-950 px-2 py-0.5 border border-purple-300 text-[10px] font-extrabold">
                             {log.operator}
                           </span>
                         </td>
@@ -607,15 +602,15 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
       <aside className="hidden lg:flex w-68 bg-slate-900 flex-col h-full text-slate-300 justify-between shrink-0 select-none">
         <div>
           {/* Logo brand */}
-          <div className="p-6 border-b border-slate-800 flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-650 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+          <div className="p-6 border-b-2 border-slate-800 flex items-center gap-3">
+            <div className="w-10 h-10 bg-indigo-700 border-2 border-indigo-500 flex items-center justify-center shrink-0">
               <ShieldAlert className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="font-bold text-base text-white tracking-tight flex items-center gap-1">
+              <h1 className="font-extrabold text-base text-white tracking-tight flex items-center gap-1">
                 FG Admin
               </h1>
-              <span className="text-[9px] font-bold tracking-widest text-indigo-400 uppercase">
+              <span className="text-[9px] font-extrabold tracking-widest text-indigo-400 uppercase">
                 System Portal
               </span>
             </div>
@@ -623,16 +618,16 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
           {/* Admin tabs menu */}
           <nav className="p-4 space-y-1">
-            <span className="block px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-550 text-slate-500">
+            <span className="block px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
               Hệ thống
             </span>
             
             <button
               onClick={() => setActiveAdminTab('overview')}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-4 py-3 border-2 transition-all duration-150 text-xs font-extrabold cursor-pointer ${
                 activeAdminTab === 'overview'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  ? 'bg-indigo-700 text-white border-indigo-500'
+                  : 'text-slate-400 border-transparent hover:bg-slate-800 hover:text-white'
               }`}
             >
               <Activity className="w-4.5 h-4.5" />
@@ -641,10 +636,10 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
             <button
               onClick={() => setActiveAdminTab('users')}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-4 py-3 border-2 transition-all duration-150 text-xs font-extrabold cursor-pointer ${
                 activeAdminTab === 'users'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  ? 'bg-indigo-700 text-white border-indigo-500'
+                  : 'text-slate-400 border-transparent hover:bg-slate-800 hover:text-white'
               }`}
             >
               <Users className="w-4.5 h-4.5" />
@@ -653,10 +648,10 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
             <button
               onClick={() => setActiveAdminTab('web')}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-4 py-3 border-2 transition-all duration-150 text-xs font-extrabold cursor-pointer ${
                 activeAdminTab === 'web'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  ? 'bg-indigo-700 text-white border-indigo-500'
+                  : 'text-slate-400 border-transparent hover:bg-slate-800 hover:text-white'
               }`}
             >
               <Globe className="w-4.5 h-4.5" />
@@ -665,10 +660,10 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
 
             <button
               onClick={() => setActiveAdminTab('logs')}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-4 py-3 border-2 transition-all duration-150 text-xs font-extrabold cursor-pointer ${
                 activeAdminTab === 'logs'
-                  ? 'bg-indigo-600 text-white shadow-md'
-                  : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  ? 'bg-indigo-700 text-white border-indigo-500'
+                  : 'text-slate-400 border-transparent hover:bg-slate-800 hover:text-white'
               }`}
             >
               <FileText className="w-4.5 h-4.5" />
@@ -678,19 +673,19 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
         </div>
 
         {/* Profile Card and Logout */}
-        <div className="p-4 border-t border-slate-800 space-y-3 bg-slate-950/20">
+        <div className="p-4 border-t-2 border-slate-800 space-y-3 bg-slate-950">
           <div className="flex items-center gap-2 px-2 py-1">
-            <div className="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white shadow-inner shrink-0">
+            <div className="w-9 h-9 border-2 border-indigo-500 bg-indigo-700 flex items-center justify-center font-extrabold text-white text-xs shrink-0">
               AD
             </div>
             <div className="text-left leading-3">
-              <p className="text-xs font-bold text-white">{profile?.full_name || 'Quản trị viên'}</p>
-              <span className="text-[9px] text-indigo-400 font-bold uppercase tracking-wider mt-0.5 block">Admin Portal</span>
+              <p className="text-xs font-extrabold text-white">{profile?.full_name || 'Quản trị viên'}</p>
+              <span className="text-[9px] text-indigo-400 font-extrabold uppercase tracking-wider mt-0.5 block">Admin Portal</span>
             </div>
           </div>
           <button
             onClick={onLogout}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-slate-700 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-extrabold transition-all cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" /> Đăng xuất hệ thống
           </button>
@@ -709,10 +704,10 @@ export default function AdminLayout({ profile, onLogout }: AdminLayoutProps) {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs text-slate-600 font-bold">
+            <div className="bg-slate-100 border-2 border-slate-300 px-3 py-1.5 flex items-center gap-1.5 text-xs text-slate-900 font-extrabold">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 bg-emerald-600"></span>
               </span>
               <span>Hệ thống trực tuyến</span>
             </div>

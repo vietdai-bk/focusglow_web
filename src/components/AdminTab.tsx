@@ -320,11 +320,11 @@ export default function AdminTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 relative select-none">
       {/* Create Account Form */}
-      <div className="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-205 border-slate-200 shadow-sm space-y-4 h-fit">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5 border-b border-slate-100 pb-3">
-          <UserPlus className="w-4.5 h-4.5 text-teal-650 text-teal-600" /> Cấp tài khoản học viên mới
+      <div className="lg:col-span-5 bg-white p-6 border-2 border-slate-200 space-y-4 h-fit">
+        <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5 border-b-2 border-slate-100 pb-3">
+          <UserPlus className="w-4.5 h-4.5 text-teal-600" /> Cấp tài khoản học viên mới
         </h3>
 
         {/* Message notification */}
@@ -334,16 +334,16 @@ export default function AdminTab() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className={`p-3 rounded-2xl flex items-start gap-2 text-xs font-semibold ${
+              className={`p-3 border-2 flex items-start gap-2 text-xs font-extrabold ${
                 message.type === 'success'
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-150'
-                  : 'bg-rose-50 text-rose-800 border border-rose-150'
+                  ? 'bg-emerald-100 text-emerald-950 border-emerald-300'
+                  : 'bg-rose-100 text-rose-950 border-rose-300'
               }`}
             >
               {message.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700 mt-0.5" />
               ) : (
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-700 mt-0.5" />
               )}
               <span>{message.text}</span>
             </motion.div>
@@ -353,85 +353,85 @@ export default function AdminTab() {
         <form onSubmit={handleCreateUser} className="space-y-3.5">
           {/* Email */}
           <div className="space-y-1">
-            <label className="text-xs text-slate-500 font-bold block">Địa chỉ Email đăng nhập</label>
+            <label className="text-xs text-slate-700 font-bold block">Địa chỉ Email đăng nhập</label>
             <input
               id="admin-email-input"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="hocsinh@focusglow.com"
-              className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 focus:bg-teal-50/10 transition-all text-slate-800 bg-white"
+              className="w-full text-xs py-2.5 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 text-slate-900 font-bold bg-white"
               required
             />
           </div>
 
           {/* Password */}
           <div className="space-y-1">
-            <label className="text-xs text-slate-500 font-bold block">Mật khẩu khởi tạo</label>
+            <label className="text-xs text-slate-700 font-bold block">Mật khẩu khởi tạo</label>
             <input
               id="admin-password-input"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Tối thiểu 6 ký tự..."
-              className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 focus:bg-teal-50/10 transition-all text-slate-800 bg-white"
+              className="w-full text-xs py-2.5 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 text-slate-900 font-bold bg-white"
               required
             />
           </div>
 
           {/* Full Name */}
           <div className="space-y-1">
-            <label className="text-xs text-slate-500 font-bold block">Họ và tên học viên</label>
+            <label className="text-xs text-slate-700 font-bold block">Họ và tên học viên</label>
             <input
               id="admin-name-input"
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Nguyễn Văn A"
-              className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-slate-200 outline-none focus:border-teal-400 focus:bg-teal-50/10 transition-all text-slate-800 bg-white"
+              className="w-full text-xs py-2.5 px-3.5 border-2 border-slate-200 outline-none focus:border-teal-600 text-slate-900 font-bold bg-white"
               required
             />
           </div>
 
           {/* ADHD type */}
           <div className="space-y-1">
-            <label className="text-xs text-slate-500 font-bold block">Phân loại ADHD lâm sàng</label>
+            <label className="text-xs text-slate-700 font-bold block">Phân loại thể rèn luyện</label>
             <select
               id="admin-adhd-select"
               value={adhdType}
               onChange={(e) => setAdhdType(e.target.value)}
-              className="w-full text-xs py-2.5 px-3 rounded-xl border border-slate-200 outline-none focus:border-teal-400 focus:bg-teal-50/10 transition-all text-slate-800 bg-white"
+              className="w-full text-xs py-2.5 px-3 border-2 border-slate-200 outline-none focus:border-teal-600 text-slate-900 font-bold bg-white"
             >
-              <option value="Thể Inattentive">Thể Inattentive (Mất tập trung)</option>
-              <option value="Thể Hyperactive">Thể Hyperactive (Tăng động)</option>
-              <option value="Thể Combined">Thể Combined (Kết hợp)</option>
+              <option value="Thể Inattentive">Thể Mất tập trung (Inattentive)</option>
+              <option value="Thể Hyperactive">Thể Tăng động (Hyperactive)</option>
+              <option value="Thể Combined">Thể Kết hợp (Combined)</option>
             </select>
           </div>
 
           {/* Role */}
           <div className="space-y-1">
-            <label className="text-xs text-slate-500 font-bold block">Vai trò hệ thống</label>
+            <label className="text-xs text-slate-700 font-bold block">Vai trò hệ thống</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 id="role-user-btn"
                 type="button"
                 onClick={() => setRole('user')}
-                className={`text-xs py-2 rounded-xl border text-center font-bold transition-all cursor-pointer ${
+                className={`text-xs py-2 border-2 text-center font-extrabold transition-all cursor-pointer ${
                   role === 'user'
-                    ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
-                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    ? 'bg-teal-700 text-white border-teal-900'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`}
               >
-                Người dùng (User)
+                Học viên (User)
               </button>
               <button
                 id="role-admin-btn"
                 type="button"
                 onClick={() => setRole('admin')}
-                className={`text-xs py-2 rounded-xl border text-center font-bold transition-all cursor-pointer ${
+                className={`text-xs py-2 border-2 text-center font-extrabold transition-all cursor-pointer ${
                   role === 'admin'
-                    ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
-                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    ? 'bg-purple-700 text-white border-purple-900'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 Quản trị (Admin)
@@ -443,12 +443,12 @@ export default function AdminTab() {
             id="create-user-submit-btn"
             type="submit"
             disabled={isLoading}
-            className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold py-2.5 transition-all flex items-center justify-center gap-1.5 shadow-sm mt-2 cursor-pointer"
+            className="w-full bg-teal-700 hover:bg-teal-800 text-white border-2 border-teal-900 text-xs font-extrabold py-3 transition-all flex items-center justify-center gap-1.5 mt-2 cursor-pointer"
           >
             {isLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Đang xử lý cấp...
+                Đang cấp tài khoản...
               </>
             ) : (
               <>
@@ -459,63 +459,63 @@ export default function AdminTab() {
         </form>
 
         {/* Security Info Card */}
-        <div className="bg-amber-50 border border-amber-200/50 rounded-3xl p-5 text-xs text-amber-800 space-y-2 mt-4">
-          <div className="flex items-center gap-1.5 font-bold text-amber-900">
-            <ShieldAlert className="w-4 h-4 text-amber-600" /> Lưu ý Bảo mật Admin
+        <div className="bg-amber-50 border-2 border-amber-300 p-5 text-xs text-amber-950 space-y-2 mt-4">
+          <div className="flex items-center gap-1.5 font-extrabold text-amber-950">
+            <ShieldAlert className="w-4 h-4 text-amber-700" /> Lưu ý quản lý tài khoản
           </div>
-          <p className="leading-relaxed text-[11px] text-amber-900/80">
-            API đăng ký tài khoản mới được bảo vệ nghiêm ngặt bằng chữ ký JWT ở cả frontend và backend. Mật khẩu được mã hóa băm một chiều an toàn trong Supabase Auth.
+          <p className="leading-relaxed font-bold text-[11px]">
+            Tài khoản mới sẽ được tự động đồng bộ hóa vào hệ thống. Mật khẩu được bảo mật mã hóa hai chiều.
           </p>
         </div>
       </div>
 
       {/* Users List */}
-      <div className="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm h-fit">
-        <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
-          <h3 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+      <div className="lg:col-span-7 bg-white p-6 border-2 border-slate-200 h-fit">
+        <div className="flex justify-between items-center mb-4 border-b-2 border-slate-100 pb-3">
+          <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
             <Users className="w-4.5 h-4.5 text-teal-600" /> Danh sách tài khoản người dùng
           </h3>
-          <span className="text-xs text-slate-400 font-semibold uppercase font-mono tracking-wider">
-            Tổng số: {profiles.length}
+          <span className="text-xs text-slate-600 font-extrabold tracking-wider">
+            Tổng số ({profiles.length})
           </span>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5 max-h-[540px] overflow-y-auto pr-1">
           {loadingProfiles ? (
-            <div className="text-center py-10 text-slate-400 space-y-2 col-span-2">
-              <Loader2 className="w-8 h-8 mx-auto text-teal-300 animate-spin" />
-              <p className="text-xs font-medium">Đang tải danh sách tài khoản...</p>
+            <div className="text-center py-10 text-slate-500 space-y-2 col-span-2">
+              <Loader2 className="w-8 h-8 mx-auto text-teal-600 animate-spin" />
+              <p className="text-xs font-bold">Đang tải danh sách tài khoản...</p>
             </div>
           ) : profiles.length === 0 ? (
-            <div className="text-center py-10 text-slate-400 col-span-2">
-              <p className="text-xs font-medium">Chưa có tài khoản nào được cấp.</p>
+            <div className="text-center py-10 text-slate-500 col-span-2">
+              <p className="text-xs font-bold">Chưa có tài khoản nào được cấp.</p>
             </div>
           ) : (
             profiles.map((profile) => (
               <div
                 key={profile.id}
-                className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 flex flex-col justify-between gap-3 animate-fadeIn"
+                className="p-4 border-2 border-slate-200 bg-slate-50 flex flex-col justify-between gap-3"
               >
                 <div className="flex items-start gap-2.5">
                   <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs border shrink-0 mt-0.5 ${
+                    className={`w-9 h-9 flex items-center justify-center font-extrabold text-xs border-2 shrink-0 mt-0.5 ${
                       profile.role === 'admin'
-                        ? 'bg-purple-100 text-purple-700 border-purple-200'
-                        : 'bg-teal-100 text-teal-700 border-teal-200'
+                        ? 'bg-purple-100 text-purple-950 border-purple-300'
+                        : 'bg-teal-100 text-teal-950 border-teal-300'
                     }`}
                   >
                     {profile.role === 'admin' ? 'AD' : 'US'}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5 flex-wrap">
+                    <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5 flex-wrap">
                       <span className="truncate max-w-[120px]">{profile.full_name}</span>
                       {profile.role === 'admin' && (
-                        <span className="text-[8px] bg-purple-100 text-purple-800 border border-purple-200 px-1.5 py-0.2 rounded-full font-bold shrink-0">
+                        <span className="text-[8px] bg-purple-100 text-purple-950 border border-purple-300 px-1.5 py-0.2 font-extrabold shrink-0">
                           Admin
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-slate-400 font-mono truncate mt-0.5" title={profile.email}>
+                    <div className="text-[10px] text-slate-600 font-bold truncate mt-0.5" title={profile.email}>
                       {profile.email}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-1 font-semibold">
@@ -536,7 +536,7 @@ export default function AdminTab() {
                     {/* Detailed view button */}
                     <button
                       onClick={() => handleOpenDetails(profile)}
-                      className="p-1.5 rounded-lg text-teal-600 hover:bg-teal-50 hover:text-teal-700 transition-all cursor-pointer"
+                      className="p-1.5 border text-teal-700 hover:bg-teal-100 transition-all cursor-pointer"
                       title="Xem chi tiết"
                     >
                       <Eye className="w-4.5 h-4.5" />
@@ -545,7 +545,7 @@ export default function AdminTab() {
                     {/* Reset password button */}
                     <button
                       onClick={() => setResetUser(profile)}
-                      className="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 hover:text-amber-700 transition-all cursor-pointer"
+                      className="p-1.5 border text-amber-700 hover:bg-amber-100 transition-all cursor-pointer"
                       title="Đặt lại mật khẩu"
                     >
                       <KeyRound className="w-4.5 h-4.5" />
@@ -555,7 +555,7 @@ export default function AdminTab() {
                     <button
                       onClick={() => handleDeleteUser(profile.id, profile.full_name)}
                       disabled={deletingId === profile.id}
-                      className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50 transition-all cursor-pointer"
+                      className="p-1.5 border text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition-all cursor-pointer"
                       title="Xóa tài khoản"
                     >
                       {deletingId === profile.id ? (
@@ -580,34 +580,34 @@ export default function AdminTab() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-sm w-full border border-slate-200 shadow-xl space-y-4"
+              className="bg-white p-6 max-w-sm w-full border-2 border-slate-300 space-y-4"
             >
-              <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h4 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                  <Lock className="w-4.5 h-4.5 text-amber-500" /> Cấp lại mật khẩu
+              <div className="flex justify-between items-center border-b-2 border-slate-200 pb-3">
+                <h4 className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                  <Lock className="w-4.5 h-4.5 text-amber-600" /> Cấp lại mật khẩu
                 </h4>
                 <button 
                   onClick={() => setResetUser(null)}
-                  className="p-1 rounded-full text-slate-400 hover:bg-slate-100 cursor-pointer"
+                  className="p-1 text-slate-600 hover:bg-slate-100 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <form onSubmit={handleResetPassword} className="space-y-4">
-                <div className="text-xs text-slate-500">
+                <div className="text-xs text-slate-600 font-bold">
                   Bạn đang đặt lại mật khẩu cho tài khoản:
-                  <div className="font-bold text-slate-800 mt-1">{resetUser.full_name} ({resetUser.email})</div>
+                  <div className="font-extrabold text-slate-900 mt-1">{resetUser.full_name} ({resetUser.email})</div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs text-slate-500 font-bold block">Mật khẩu mới</label>
+                  <label className="text-xs text-slate-700 font-bold block">Mật khẩu mới</label>
                   <input
                     type="password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Tối thiểu 6 ký tự..."
-                    className="w-full text-xs py-2.5 px-3 rounded-xl border border-slate-200 outline-none focus:border-amber-400 focus:bg-amber-50/10 transition-all text-slate-800"
+                    className="w-full text-xs py-2.5 px-3 border-2 border-slate-200 outline-none focus:border-amber-500 font-bold text-slate-900 bg-white"
                     required
                     minLength={6}
                   />
@@ -617,14 +617,14 @@ export default function AdminTab() {
                   <button
                     type="button"
                     onClick={() => setResetUser(null)}
-                    className="px-4 py-2 bg-slate-50 text-slate-500 rounded-xl text-xs font-bold hover:bg-slate-100 cursor-pointer"
+                    className="px-4 py-2 bg-slate-100 text-slate-700 border-2 border-slate-300 text-xs font-extrabold hover:bg-slate-200 cursor-pointer"
                   >
                     Hủy bỏ
                   </button>
                   <button
                     type="submit"
                     disabled={isResettingPassword}
-                    className="px-4 py-2 bg-amber-500 text-white rounded-xl text-xs font-bold hover:bg-amber-600 disabled:opacity-50 cursor-pointer flex items-center gap-1"
+                    className="px-4 py-2 bg-amber-600 text-white border-2 border-amber-800 text-xs font-extrabold hover:bg-amber-700 disabled:opacity-50 cursor-pointer flex items-center gap-1"
                   >
                     {isResettingPassword && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     Cấp lại mật khẩu
@@ -644,16 +644,16 @@ export default function AdminTab() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 20, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-4xl w-full border border-slate-200 shadow-2xl space-y-5 my-8"
+              className="bg-white p-6 max-w-4xl w-full border-2 border-slate-300 space-y-5 my-8"
             >
               {/* Modal header */}
-              <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div className="flex justify-between items-center border-b-2 border-slate-200 pb-3">
                 <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
                   <Users className="w-4.5 h-4.5 text-teal-600" /> Chi tiết học viên FocusGlow
                 </h4>
                 <button 
                   onClick={() => setDetailUser(null)}
-                  className="p-1 rounded-full text-slate-400 hover:bg-slate-100 cursor-pointer"
+                  className="p-1 text-slate-600 hover:bg-slate-100 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -665,43 +665,43 @@ export default function AdminTab() {
                   <p className="text-xs text-slate-400 mt-2 font-medium">Đang truy vấn dữ liệu chi tiết từ cơ sở dữ liệu...</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-650">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700">
                   
                   {/* Left Column: Profile & Sessions */}
                   <div className="space-y-4">
                     {/* Grid 1: Basic profile metadata */}
-                    <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl h-[175px] flex flex-col justify-between">
-                      <h5 className="font-bold text-slate-800 text-xs flex items-center gap-1.5 border-b border-slate-200/60 pb-1.5 shrink-0">
+                    <div className="bg-slate-50 border-2 border-slate-200 p-4 h-[175px] flex flex-col justify-between">
+                      <h5 className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 border-b-2 border-slate-200 pb-1.5 shrink-0">
                         <User className="w-4 h-4 text-teal-600" /> Thông tin tài khoản
                       </h5>
                       <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 flex-1 pt-2.5 overflow-hidden">
                         <div className="min-w-0">
-                          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider block leading-3">Họ và tên</span>
-                          <span className="font-bold text-slate-800 text-[11px] sm:text-xs truncate block">{detailUser.full_name}</span>
+                          <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block leading-3">Họ và tên</span>
+                          <span className="font-extrabold text-slate-900 text-[11px] sm:text-xs truncate block">{detailUser.full_name}</span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider block leading-3">Địa chỉ Email</span>
-                          <span className="font-bold text-slate-800 font-mono text-[10px] sm:text-[11px] truncate block" title={detailUser.email}>{detailUser.email}</span>
+                          <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block leading-3">Địa chỉ Email</span>
+                          <span className="font-extrabold text-slate-900 text-[10px] sm:text-[11px] truncate block" title={detailUser.email}>{detailUser.email}</span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider block leading-3">Chỉ số ADHD</span>
-                          <span className="font-bold text-indigo-700 text-[11px]">{detailUser.adhd_type}</span>
+                          <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block leading-3">Chỉ số rèn luyện</span>
+                          <span className="font-extrabold text-indigo-700 text-[11px]">{detailUser.adhd_type}</span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider block leading-3">Dopamine Points</span>
-                          <span className="font-bold text-emerald-600 font-mono text-[11px]">{detailUser.points}đ</span>
+                          <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block leading-3">Điểm thưởng</span>
+                          <span className="font-extrabold text-emerald-700 text-[11px]">{detailUser.points}đ</span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider block leading-3">Vai trò</span>
-                          <span className={`inline-flex px-1.5 py-0.2 rounded-full font-bold uppercase text-[8px] mt-0.5 ${
-                            detailUser.role === 'admin' ? 'bg-purple-100 text-purple-700' : 'bg-teal-100 text-teal-700'
+                          <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block leading-3">Vai trò</span>
+                          <span className={`inline-flex px-1.5 py-0.2 font-extrabold uppercase text-[8px] border mt-0.5 ${
+                            detailUser.role === 'admin' ? 'bg-purple-100 text-purple-950 border-purple-300' : 'bg-teal-100 text-teal-950 border-teal-300'
                           }`}>
                             {detailUser.role}
                           </span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider block leading-3">Ngày tham gia</span>
-                          <span className="font-medium text-slate-500 text-[10px] flex items-center gap-0.5 truncate">
+                          <span className="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider block leading-3">Ngày tham gia</span>
+                          <span className="font-bold text-slate-700 text-[10px] flex items-center gap-0.5 truncate">
                             <Calendar className="w-3 h-3 shrink-0" />
                             {new Date(detailUser.created_at).toLocaleDateString('vi-VN')}
                           </span>
@@ -710,36 +710,36 @@ export default function AdminTab() {
                     </div>
 
                     {/* Section 4: Focus Sessions logs */}
-                    <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl h-[175px] flex flex-col justify-between">
-                      <h5 className="font-bold text-slate-800 text-xs flex items-center gap-1.5 border-b border-slate-200/60 pb-1.5 shrink-0">
-                        <Activity className="w-4 h-4 text-purple-650" /> Nhật ký rèn luyện
+                    <div className="bg-slate-50 border-2 border-slate-200 p-4 h-[175px] flex flex-col justify-between">
+                      <h5 className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 border-b-2 border-slate-200 pb-1.5 shrink-0">
+                        <Activity className="w-4 h-4 text-purple-600" /> Nhật ký rèn luyện
                       </h5>
                       <div className="flex-1 overflow-y-auto mt-2 pr-0.5 text-[10px]">
-                        <div className="flex justify-between items-center text-slate-400 border-b border-slate-100 pb-1 font-bold shrink-0">
+                        <div className="flex justify-between items-center text-slate-600 border-b border-slate-200 pb-1 font-extrabold shrink-0">
                           <span>Thời gian</span>
                           <span>Mức tập trung</span>
                           <span>Thưởng</span>
                         </div>
                         {detailUser.role === 'admin' ? (
-                          <div className="text-center py-6 text-slate-450 italic text-[10px]">
+                          <div className="text-center py-6 text-slate-500 italic text-[10px] font-bold">
                             Tài khoản Admin không tham gia rèn luyện.
                           </div>
                         ) : (
-                          <div className="divide-y divide-slate-100/50">
-                            <div className="flex justify-between items-center py-1.5">
+                          <div className="divide-y divide-slate-200">
+                            <div className="flex justify-between items-center py-1.5 font-bold">
                               <span>Hôm nay 08:20</span>
-                              <span className="font-bold text-purple-600">Deep Focus (85%)</span>
-                              <span className="font-bold text-emerald-600">+48đ</span>
+                              <span className="font-extrabold text-purple-700">Tập trung sâu (85%)</span>
+                              <span className="font-extrabold text-emerald-700">+48đ</span>
                             </div>
-                            <div className="flex justify-between items-center py-1.5">
+                            <div className="flex justify-between items-center py-1.5 font-bold">
                               <span>Hôm nay 10:15</span>
-                              <span className="font-bold text-emerald-700">Focusing (70%)</span>
-                              <span className="font-bold text-emerald-600">+27đ</span>
+                              <span className="font-extrabold text-emerald-800">Tập trung (70%)</span>
+                              <span className="font-extrabold text-emerald-700">+27đ</span>
                             </div>
-                            <div className="flex justify-between items-center py-1.5">
+                            <div className="flex justify-between items-center py-1.5 font-bold">
                               <span>Hôm qua 14:00</span>
-                              <span className="font-bold text-purple-600">Deep Focus (88%)</span>
-                              <span className="font-bold text-emerald-600">+64đ</span>
+                              <span className="font-extrabold text-purple-700">Tập trung sâu (88%)</span>
+                              <span className="font-extrabold text-emerald-700">+64đ</span>
                             </div>
                           </div>
                         )}
@@ -750,21 +750,21 @@ export default function AdminTab() {
                   {/* Right Column: Tasks & Pets */}
                   <div className="space-y-4">
                     {/* Section 2: Tasks Progress Checklist */}
-                    <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl h-[175px] flex flex-col justify-between">
-                      <h5 className="font-bold text-slate-800 text-xs flex items-center gap-1.5 border-b border-slate-200/60 pb-1.5 shrink-0">
-                        <CheckSquare className="w-4 h-4 text-indigo-500" /> Nhiệm vụ rèn luyện ({detailTasks.filter(t=>t.done).length}/{detailTasks.length})
+                    <div className="bg-slate-50 border-2 border-slate-200 p-4 h-[175px] flex flex-col justify-between">
+                      <h5 className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 border-b-2 border-slate-200 pb-1.5 shrink-0">
+                        <CheckSquare className="w-4 h-4 text-indigo-600" /> Nhiệm vụ rèn luyện ({detailTasks.filter(t=>t.done).length}/{detailTasks.length})
                       </h5>
                       <div className="flex-1 overflow-y-auto mt-2 pr-0.5 space-y-1.5">
                         {detailTasks.length === 0 ? (
-                          <p className="text-slate-400 text-[10px] italic py-4 text-center">Không tìm thấy nhiệm vụ nào.</p>
+                          <p className="text-slate-500 text-[10px] italic py-4 text-center font-bold">Không tìm thấy nhiệm vụ nào.</p>
                         ) : (
                           detailTasks.map(t => (
-                            <div key={t.id} className="p-1.5 rounded-lg border border-slate-150 bg-white flex items-center justify-between shadow-2xs">
-                              <span className="truncate flex items-center gap-1 font-semibold text-slate-700">
+                            <div key={t.id} className="p-1.5 border border-slate-300 bg-white flex items-center justify-between">
+                              <span className="truncate flex items-center gap-1 font-bold text-slate-800">
                                 <span className="text-xs shrink-0">{t.icon}</span> <span className="truncate text-[10px]">{t.name}</span>
                               </span>
-                              <span className={`px-1.5 py-0.2 rounded-full text-[8px] font-extrabold shrink-0 ${
-                                t.done ? 'bg-emerald-50 text-emerald-800 border border-emerald-100' : 'bg-slate-100 text-slate-400'
+                              <span className={`px-1.5 py-0.2 text-[8px] font-extrabold shrink-0 border ${
+                                t.done ? 'bg-emerald-100 text-emerald-950 border-emerald-300' : 'bg-slate-100 text-slate-600 border-slate-300'
                               }`}>
                                 {t.done ? 'Xong' : 'Chờ'}
                               </span>
@@ -775,18 +775,18 @@ export default function AdminTab() {
                     </div>
 
                     {/* Section 3: Pet Garden Inventory */}
-                    <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl h-[175px] flex flex-col justify-between">
-                      <h5 className="font-bold text-slate-800 text-xs flex items-center gap-1.5 border-b border-slate-200/60 pb-1.5 shrink-0">
-                        <Award className="w-4 h-4 text-emerald-500" /> Vườn thú đồng hành ({detailPets.filter(p=>p.unlocked).length} Đã mở)
+                    <div className="bg-slate-50 border-2 border-slate-200 p-4 h-[175px] flex flex-col justify-between">
+                      <h5 className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 border-b-2 border-slate-200 pb-1.5 shrink-0">
+                        <Award className="w-4 h-4 text-emerald-600" /> Vườn thú đồng hành ({detailPets.filter(p=>p.unlocked).length} Đã mở)
                       </h5>
                       <div className="flex-1 overflow-y-auto mt-2 pr-0.5">
                         <div className="grid grid-cols-3 gap-1.5">
                           {detailPets.length === 0 ? (
-                            <p className="text-slate-400 text-[10px] italic py-4 text-center col-span-3">Chưa đăng ký vườn thú.</p>
+                            <p className="text-slate-500 text-[10px] italic py-4 text-center col-span-3 font-bold">Chưa đăng ký vườn thú.</p>
                           ) : (
                             detailPets.map(p => (
-                              <div key={p.pet_id} className={`p-1.5 rounded-xl border flex flex-col items-center justify-center text-center ${
-                                p.unlocked ? 'border-sky-100 bg-white shadow-2xs' : 'border-slate-150 bg-slate-50/50 opacity-40'
+                              <div key={p.pet_id} className={`p-1.5 border-2 flex flex-col items-center justify-center text-center ${
+                                p.unlocked ? 'border-sky-300 bg-white' : 'border-slate-300 bg-slate-100 opacity-40'
                               }`}>
                                 <span className="text-base leading-none">{getPetName(p.pet_id).split(' ')[1]}</span>
                                 <span className="font-bold text-[8px] text-slate-700 mt-1 truncate w-full text-center leading-none">{getPetName(p.pet_id).split(' ')[0]}</span>
@@ -805,10 +805,10 @@ export default function AdminTab() {
               )}
 
               {/* Close footer button */}
-              <div className="flex justify-end pt-3 border-t border-slate-100">
+              <div className="flex justify-end pt-3 border-t-2 border-slate-200">
                 <button
                   onClick={() => setDetailUser(null)}
-                  className="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
+                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white border-2 border-teal-900 text-xs font-extrabold transition-all cursor-pointer"
                 >
                   Hoàn tất kiểm tra
                 </button>

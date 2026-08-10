@@ -143,27 +143,27 @@ export default function AnalyticsTab({ userId }: AnalyticsTabProps) {
   const strokeDashoffsetFocusing = circumference - ((deepPercent + focusingPercent) / 100) * circumference;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 select-none">
       {/* Action Header bar for loading mock/clearing data */}
-      <div className="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-100 shadow-xs">
-        <span className="text-xs text-slate-400 font-semibold flex items-center gap-1.5">
-          <BarChart2 className="w-4 h-4 text-teal-600" />
+      <div className="flex justify-between items-center bg-white p-4 border-2 border-slate-200">
+        <span className="text-xs text-slate-700 font-extrabold flex items-center gap-1.5">
+          <BarChart2 className="w-4 h-4 text-teal-700" />
           {totalSessions === 0 
-            ? 'Tài khoản mới: Chưa ghi nhận phiên dữ liệu thần kinh' 
-            : `Đã đồng bộ hóa ${totalSessions} phiên tập trung cá nhân`}
+            ? 'Tài khoản mới: Chưa có lịch sử ghi nhận phiên' 
+            : `Đã đồng bộ hóa ${totalSessions} phiên rèn luyện tập trung`}
         </span>
         <div className="flex gap-2">
           {totalSessions === 0 ? (
             <button
               onClick={handleLoadSampleData}
-              className="px-3.5 py-1.5 bg-teal-50 border border-teal-200 text-teal-700 hover:bg-teal-150 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
+              className="px-3.5 py-1.5 bg-teal-100 border-2 border-teal-300 text-teal-950 hover:bg-teal-200 text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1"
             >
-              <Sparkles className="w-3.5 h-3.5" /> Khởi tạo dữ liệu mẫu
+              <Sparkles className="w-3.5 h-3.5" /> Tạo dữ liệu mẫu
             </button>
           ) : (
             <button
               onClick={handleClearHistory}
-              className="px-3.5 py-1.5 bg-rose-50 border border-rose-100 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition-all cursor-pointer"
+              className="px-3.5 py-1.5 bg-rose-50 border-2 border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-extrabold transition-all cursor-pointer"
             >
               Xóa lịch sử thống kê
             </button>
@@ -173,70 +173,70 @@ export default function AnalyticsTab({ userId }: AnalyticsTabProps) {
 
       {/* 1. Header Performance Highlights Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-[24px] border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
           <div>
-            <p className="text-2xl font-bold font-mono text-teal-600 tracking-tight">{averageFocus}%</p>
-            <p className="text-xs text-slate-400 font-bold mt-1">Focus TB Tuần</p>
+            <p className="text-2xl font-black text-teal-800 tracking-tight">{averageFocus}%</p>
+            <p className="text-xs text-slate-600 font-extrabold mt-1">Chỉ Số Tập Trung Trung Bình</p>
           </div>
-          <span className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full font-bold mt-3 self-start ${
-            totalSessions ? 'text-teal-700 bg-teal-50' : 'text-slate-400 bg-slate-50'
+          <span className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 font-extrabold border mt-3 self-start ${
+            totalSessions ? 'text-teal-900 bg-teal-100 border-teal-300' : 'text-slate-500 bg-slate-100 border-slate-200'
           }`}>
-            <TrendingUp className="w-3 h-3" /> {totalSessions ? '+8% so với tuần trước' : 'Chưa có so sánh'}
+            <TrendingUp className="w-3 h-3" /> {totalSessions ? '+8% so với tuần trước' : 'Chưa có dữ liệu'}
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-[24px] border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
           <div>
-            <p className="text-2xl font-bold font-mono text-purple-600 tracking-tight">{totalMinutes}m</p>
-            <p className="text-xs text-slate-400 font-bold mt-1">Phút tập trung tích lũy</p>
+            <p className="text-2xl font-black text-purple-800 tracking-tight">{totalMinutes} phút</p>
+            <p className="text-xs text-slate-600 font-extrabold mt-1">Tổng Thời Gian Rèn Luyện</p>
           </div>
-          <span className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full font-bold mt-3 self-start ${
-            totalSessions ? 'text-purple-600 bg-purple-50' : 'text-slate-400 bg-slate-50'
+          <span className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 font-extrabold border mt-3 self-start ${
+            totalSessions ? 'text-purple-900 bg-purple-100 border-purple-300' : 'text-slate-500 bg-slate-100 border-slate-200'
           }`}>
-            <Zap className="w-3 h-3" /> {totalSessions ? `+${sessions[0]?.duration || 0} phút hôm nay` : 'Chưa ghi nhận'}
+            <Zap className="w-3 h-3 text-purple-700" /> {totalSessions ? `+${sessions[0]?.duration || 0} phút hôm nay` : 'Chưa ghi nhận'}
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-[24px] border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div className="bg-white p-5 border-2 border-slate-200 flex flex-col justify-between">
           <div>
-            <p className="text-2xl font-bold font-mono text-indigo-650 text-indigo-600 tracking-tight">{deepFocusCount} phiên</p>
-            <p className="text-xs text-slate-400 font-bold mt-1">Đạt mốc Deep Focus</p>
+            <p className="text-2xl font-black text-indigo-800 tracking-tight">{deepFocusCount} phiên</p>
+            <p className="text-xs text-slate-600 font-extrabold mt-1">Trạng Thái Sâu Đạt Được</p>
           </div>
-          <span className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full font-bold mt-3 self-start ${
-            totalSessions ? 'text-indigo-600 bg-indigo-50' : 'text-slate-400 bg-slate-50'
+          <span className={`inline-flex items-center gap-1 text-[10px] px-2.5 py-1 font-extrabold border mt-3 self-start ${
+            totalSessions ? 'text-indigo-900 bg-indigo-100 border-indigo-300' : 'text-slate-500 bg-slate-100 border-slate-200'
           }`}>
-            <Heart className="w-3 h-3 fill-indigo-400/30" /> {totalSessions ? 'Sức dẻo vỏ não cực tốt' : 'Thiết bị hoạt động'}
+            <Heart className="w-3 h-3 text-indigo-700 fill-indigo-300" /> {totalSessions ? 'Nhịp tập trung đều đặn' : 'Đang theo dõi'}
           </span>
         </div>
       </div>
 
       {/* 2. Custom Weekly Bar Graph */}
-      <div className="bg-white rounded-[24px] p-6 border border-slate-200 shadow-sm">
-        <h3 className="font-bold text-slate-800 text-sm mb-1">Focus tích lũy theo ngày trong tuần</h3>
-        <p className="text-xs text-slate-400 mb-6 font-medium">
+      <div className="bg-white p-6 border-2 border-slate-200">
+        <h3 className="font-extrabold text-slate-900 text-sm mb-1">Mức độ tập trung các ngày trong tuần</h3>
+        <p className="text-xs text-slate-600 mb-6 font-bold">
           {totalSessions 
-            ? 'Mức độ tập trung tối ưu cao nhất ghi nhận được vào Thứ Năm và Chủ Nhật.' 
+            ? 'Theo dõi xu hướng các khoảng thời gian học tập đạt hiệu quả cao trong tuần.' 
             : 'Chưa có phiên tập trung nào được thực hiện trong tuần này.'}
         </p>
 
         {/* Custom SVG responsive graph layout */}
-        <div className="flex justify-between items-end h-48 border-b border-slate-100 px-4 pb-2">
+        <div className="flex justify-between items-end h-48 border-b-2 border-slate-200 px-4 pb-2">
           {weeklyData.map((data, idx) => (
             <div key={idx} className="flex flex-col items-center gap-2 group w-12 text-center relative">
               {/* Tooltip value */}
               {data.value > 0 && (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[10px] rounded py-1 px-2 font-mono absolute -translate-y-12 shadow">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[10px] border border-slate-950 py-1 px-2 font-extrabold absolute -translate-y-12 shadow">
                   {data.value}%
                 </div>
               )}
               {/* The styled bar */}
               <motion.div 
-                className={`w-4 sm:w-6 rounded-t-lg ${data.color} shadow-xs`}
+                className={`w-5 sm:w-7 ${data.color} border border-slate-400`}
                 initial={{ height: 0 }}
                 animate={{ height: `${data.value * 1.4}px` }}
                 transition={{ duration: 0.8, delay: idx * 0.05, ease: 'easeOut' }}
               />
-              <span className="text-xs font-semibold text-slate-400 font-sans">{data.day}</span>
+              <span className="text-xs font-extrabold text-slate-700">{data.day}</span>
             </div>
           ))}
         </div>
@@ -245,8 +245,8 @@ export default function AnalyticsTab({ userId }: AnalyticsTabProps) {
       {/* 3. EEG Brainwave State donut and logs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Brainwave Distribution Breakdown */}
-        <div className="lg:col-span-5 bg-white rounded-[24px] p-6 border border-slate-200 shadow-sm space-y-4">
-          <h3 className="font-bold text-slate-800 text-sm mb-1">Phân bố Trạng thái sóng não</h3>
+        <div className="lg:col-span-5 bg-white p-6 border-2 border-slate-200 space-y-4">
+          <h3 className="font-extrabold text-slate-900 text-sm mb-1">Tỷ lệ các trạng thái tập trung</h3>
           
           {/* Custom graphic circle visual representation */}
           <div className="relative w-36 h-36 mx-auto flex items-center justify-center select-none my-6">
@@ -261,8 +261,8 @@ export default function AnalyticsTab({ userId }: AnalyticsTabProps) {
               )}
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-lg font-bold text-slate-800 font-mono">{totalSessions > 0 ? '73%' : '0%'}</span>
-              <span className="text-[9px] text-slate-400 uppercase font-sans font-medium">{totalSessions > 0 ? 'Lý tưởng' : 'Chưa có dữ liệu'}</span>
+              <span className="text-lg font-black text-slate-900">{totalSessions > 0 ? '73%' : '0%'}</span>
+              <span className="text-[9px] text-slate-600 font-extrabold uppercase">{totalSessions > 0 ? 'Ổn định' : 'Chưa có'}</span>
             </div>
           </div>
 
@@ -270,57 +270,57 @@ export default function AnalyticsTab({ userId }: AnalyticsTabProps) {
             {categories.map((cat, idx) => (
               <div key={idx} className="flex justify-between items-center text-xs">
                 <div className="flex items-center gap-2">
-                  <span className={`w-3 h-3 rounded-full ${cat.color}`} />
-                  <span className="text-slate-600 font-semibold">{cat.name}</span>
+                  <span className={`w-3 h-3 border border-slate-400 ${cat.color}`} />
+                  <span className="text-slate-800 font-bold">{cat.name}</span>
                 </div>
-                <span className="font-bold text-slate-800 font-mono">{cat.value}%</span>
+                <span className="font-extrabold text-slate-900">{cat.value}%</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Detailed Historic Logs */}
-        <div className="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-100 space-y-4">
-          <h3 className="font-bold text-slate-800 text-sm">Nhật ký Lịch sử phiên</h3>
+        <div className="lg:col-span-7 bg-white p-6 border-2 border-slate-200 space-y-4">
+          <h3 className="font-extrabold text-slate-900 text-sm">Nhật ký lịch sử rèn luyện</h3>
           
           <div className="overflow-x-auto">
             {totalSessions === 0 ? (
-              <div className="text-center py-12 text-slate-400 space-y-3">
-                <div className="w-12 h-12 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center mx-auto">
-                  <RefreshCw className="w-5 h-5 text-slate-350" />
+              <div className="text-center py-12 text-slate-500 space-y-3">
+                <div className="w-12 h-12 bg-slate-100 border border-slate-300 flex items-center justify-center mx-auto">
+                  <RefreshCw className="w-5 h-5 text-slate-400" />
                 </div>
                 <div className="max-w-xs mx-auto space-y-1">
-                  <p className="text-xs font-bold text-slate-600">Chưa ghi nhận lịch sử phiên</p>
-                  <p className="text-[10px] text-slate-400 leading-normal">
-                    Hãy bật chế độ giả lập sóng não ở Trang chủ để ứng dụng ghi nhận các phiên tập trung thực tế, hoặc bấm nút tạo dữ liệu mẫu để thử nghiệm.
+                  <p className="text-xs font-extrabold text-slate-800">Chưa có lịch sử phiên nào</p>
+                  <p className="text-[10px] text-slate-600 font-bold leading-normal">
+                    Thực hiện bài tập hoặc kích hoạt giả lập sóng não ở Trang chủ để ghi lại kết quả rèn luyện.
                   </p>
                 </div>
               </div>
             ) : (
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-50 text-[11px] text-slate-400 uppercase font-bold tracking-wider">
+                  <tr className="border-b-2 border-slate-200 text-[11px] text-slate-600 uppercase font-extrabold tracking-wider">
                     <th className="py-2 pb-3">Thời gian</th>
                     <th className="py-2 pb-3">Thời lượng</th>
-                    <th className="py-2 pb-3">Độ liên tục</th>
-                    <th className="py-2 pb-3 text-right">Dopamine thưởng</th>
+                    <th className="py-2 pb-3">Trạng thái</th>
+                    <th className="py-2 pb-3 text-right">Điểm thưởng</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50 text-xs font-semibold text-slate-700">
+                <tbody className="divide-y divide-slate-200 text-xs font-bold text-slate-800">
                   {sessions.map((session) => (
                     <tr key={session.id}>
                       <td className="py-3">{session.timestamp}</td>
-                      <td className="py-3 font-mono">{session.duration} phút</td>
+                      <td className="py-3">{session.duration} phút</td>
                       <td className="py-3">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          session.state === 'Deep Focus' ? 'bg-purple-50 text-purple-700' :
-                          session.state === 'Focusing' ? 'bg-emerald-50 text-emerald-800' :
-                          session.state === 'Neutral' ? 'bg-sky-50 text-sky-800' : 'bg-rose-50 text-rose-700'
+                        <span className={`px-2 py-0.5 border text-[10px] font-extrabold ${
+                          session.state === 'Deep Focus' ? 'bg-purple-100 text-purple-900 border-purple-300' :
+                          session.state === 'Focusing' ? 'bg-emerald-100 text-emerald-950 border-emerald-300' :
+                          session.state === 'Neutral' ? 'bg-sky-100 text-sky-950 border-sky-300' : 'bg-rose-100 text-rose-950 border-rose-300'
                         }`}>
                           {session.state}
                         </span>
                       </td>
-                      <td className="py-3 text-right text-emerald-600 font-mono font-bold">+{session.pts}</td>
+                      <td className="py-3 text-right text-emerald-800 font-extrabold">+{session.pts} điểm</td>
                     </tr>
                   ))}
                 </tbody>

@@ -10,6 +10,7 @@ import TasksTab from './components/TasksTab';
 import AnalyticsTab from './components/AnalyticsTab';
 import SettingsTab from './components/SettingsTab';
 import PetGarden from './components/PetGarden';
+import GamesTab from './components/games/GamesTab';
 import Login from './components/Login';
 import AdminLayout from './components/AdminLayout';
 import { FocusState, EEGData, Task, Pet } from './types';
@@ -25,7 +26,8 @@ import {
   BrainCircuit,
   ShieldAlert,
   Loader2,
-  RefreshCw
+  RefreshCw,
+  Gamepad2
 } from 'lucide-react';
 
 const RANDOM_WALK_AMP = 14;
@@ -66,6 +68,40 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [pets, setPets] = useState<Pet[]>(defaultPetsTemplate);
 
+  const [isAdhdMode, setIsAdhdMode] = useState(false);
+  const [isMaintenance, setIsMaintenance] = useState(() => localStorage.getItem('focusglow_maintenance_mode') === 'true');
+  const [isCheckingMaintenance, setIsCheckingMaintenance] = useState(false);
+  const [maintenanceFeedback, setMaintenanceFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleMaintEvent = () => {
+      const active = localStorage.getItem('focusglow_maintenance_mode') === 'true';
+      setIsMaintenance(active);
+    };
+
+    window.addEventListener('storage', handleMaintEvent);
+    window.addEventListener('focusglow_maintenance_updated', handleMaintEvent);
+    return () => {
+      window.removeEventListener('storage', handleMaintEvent);
+      window.removeEventListener('focusglow_maintenance_updated', handleMaintEvent);
+    };
+  }, []);
+
+  const handleCheckMaintenance = () => {
+    setIsCheckingMaintenance(true);
+    setMaintenanceFeedback(null);
+    setTimeout(() => {
+      const isStillActive = localStorage.getItem('focusglow_maintenance_mode') === 'true';
+      setIsMaintenance(isStillActive);
+      setIsCheckingMaintenance(false);
+      if (isStillActive) {
+        setMaintenanceFeedback('Hệ thống vẫn đang trong quá trình bảo trì. Vui lòng quay lại sau ít phút!');
+      } else {
+        setMaintenanceFeedback('Bảo trì hoàn tất! Hệ thống đã kết nối lại.');
+      }
+    }, 600);
+  };
+
   // 1. Auth Listener and Data Fetching
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
@@ -76,7 +112,6 @@ export default function App() {
       if (currentSession) {
         const userChanged = currentSession.user.id !== prevSession?.user?.id;
         
-        // Chỉ hiện loading screen và re-fetch nếu chưa tải dữ liệu lần nào hoặc có đổi tài khoản đăng nhập
         if (!isDataLoaded.current || userChanged) {
           setLoading(true);
           isDataLoaded.current = false;
@@ -347,27 +382,39 @@ export default function App() {
     await supabase.auth.signOut();
   };
 
+  const handleGameComplete = async (result: any, ptsEarned: number) => {
+    setPoints(prev => {
+      const newPoints = prev + ptsEarned;
+      if (session?.user?.id) {
+        supabase.from('profiles').update({ points: newPoints }).eq('id', session.user.id).then();
+      }
+      return newPoints;
+    });
+  };
+
   const renderActiveTab = () => {
     switch (activeTab) {
       case 'dashboard':
         return (
           <DashboardTab
-            userId={session?.user?.id}
-            currentState={currentState}
-            changeState={setCurrentState}
             focusScore={focusScore}
             setFocusScore={setFocusScore}
+            currentState={currentState}
+            changeState={setCurrentState}
             waves={waves}
             setWaves={setWaves}
             history={history}
             points={points}
-            setPoints={setPoints}
+            sessionSeconds={sessionSeconds}
             tasks={tasks}
             setTasks={setTasks}
             pets={pets}
             setPets={setPets}
+            setPoints={setPoints}
+            setActiveTab={setActiveTab}
             isSimulating={isSimulating}
             setIsSimulating={setIsSimulating}
+            isAdhdMode={isAdhdMode}
           />
         );
       case 'tasks':
@@ -380,9 +427,11 @@ export default function App() {
             setPets={setPets}
           />
         );
+      case 'games':
+        return <GamesTab onGameComplete={handleGameComplete} />;
       case 'garden':
         return (
-          <div className="bg-white p-6 rounded-3xl border border-slate-100">
+          <div className="bg-white p-6 border-2 border-slate-200">
             <PetGarden
               pets={pets}
               setPets={setPets}
@@ -406,6 +455,7 @@ export default function App() {
     switch (activeTab) {
       case 'dashboard': return 'Bảng điều khiển (Dashboard)';
       case 'tasks': return 'Nhiệm vụ rèn luyện trong ngày';
+      case 'games': return 'Rèn luyện Nhận thức qua Trò chơi';
       case 'garden': return 'Khu vườn Thú cưng Đồng hành';
       case 'analytics': return 'Báo cáo Sức khỏe Thần kinh';
       case 'settings': return 'Cài đặt Chỉ tiêu & Âm thanh';
@@ -416,6 +466,7 @@ export default function App() {
   const menuItems = [
     { id: 'dashboard', label: 'Bảng điều khiển', icon: LayoutDashboard },
     { id: 'tasks', label: 'Nhiệm vụ', icon: CheckSquare },
+    { id: 'games', label: 'Trò chơi', icon: Gamepad2 },
     { id: 'garden', label: 'Vườn thú', icon: Leaf },
     { id: 'analytics', label: 'Thống kê', icon: BarChart3 },
     { id: 'settings', label: 'Cài đặt', icon: Settings }
@@ -423,10 +474,10 @@ export default function App() {
 
   const getStatusColor = (state: FocusState) => {
     switch (state) {
-      case 'Deep Focus': return 'bg-purple-100 text-purple-700 border-purple-200';
-      case 'Focusing': return 'bg-emerald-100 text-emerald-700 border-emerald-250';
-      case 'Neutral': return 'bg-sky-100 text-sky-700 border-sky-200';
-      case 'Distracted': return 'bg-rose-100 text-rose-700 border-rose-200';
+      case 'Deep Focus': return 'bg-purple-100 text-purple-800 border-2 border-purple-300';
+      case 'Focusing': return 'bg-emerald-100 text-emerald-800 border-2 border-emerald-300';
+      case 'Neutral': return 'bg-sky-100 text-sky-800 border-2 border-sky-300';
+      case 'Distracted': return 'bg-rose-100 text-rose-800 border-2 border-rose-300';
     }
   };
 
@@ -440,7 +491,7 @@ export default function App() {
     return (
       <div className="min-h-screen w-screen bg-[#F3F7F5] flex flex-col items-center justify-center font-sans select-none">
         <Loader2 className="w-10 h-10 text-teal-600 animate-spin mb-4" />
-        <p className="text-sm font-bold text-teal-800">Đang đồng bộ hóa dữ liệu với hệ thống...</p>
+        <p className="text-sm font-bold text-teal-900">Đang đồng bộ hóa dữ liệu hệ thống...</p>
       </div>
     );
   }
@@ -456,26 +507,35 @@ export default function App() {
   }
 
   // Maintenance Mode (Blocks standard users if active)
-  if (localStorage.getItem('focusglow_maintenance_mode') === 'true') {
+  if (isMaintenance && profile?.role !== 'admin') {
     return (
       <div className="min-h-screen w-screen bg-slate-900 flex flex-col items-center justify-center text-center font-sans select-none px-6">
-        <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center mb-6 animate-pulse">
+        <div className="w-16 h-16 bg-amber-500/10 border-2 border-amber-500/30 flex items-center justify-center mb-6 animate-pulse">
           <ShieldAlert className="w-8 h-8 text-amber-500" />
         </div>
-        <h1 className="text-xl font-bold text-white tracking-tight">Hệ thống đang bảo trì</h1>
+        <h1 className="text-xl font-bold text-white tracking-tight">Hệ thống đang bảo trì định kỳ</h1>
         <p className="text-xs text-slate-400 max-w-sm mt-3 leading-relaxed">
-          FocusGlow đang tiến hành tối ưu hóa cơ sở dữ liệu và cấu hình phân tích điện não đồ định kỳ. Vui lòng quay lại sau ít phút.
+          FocusGlow đang tiến hành nâng cấp hệ thống rèn luyện. Vui lòng thử lại sau ít phút.
         </p>
-        <div className="mt-8 flex gap-3">
+
+        {maintenanceFeedback && (
+          <div className="mt-4 px-4 py-2 bg-slate-800 border-2 border-amber-500/40 text-amber-300 text-xs font-bold animate-fadeIn">
+            {maintenanceFeedback}
+          </div>
+        )}
+
+        <div className="mt-6 flex gap-3">
           <button 
-            onClick={() => window.location.reload()}
-            className="px-4 py-2.5 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-355 text-slate-300 font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+            onClick={handleCheckMaintenance}
+            disabled={isCheckingMaintenance}
+            className="px-5 py-2.5 bg-teal-600 border-2 border-teal-800 hover:bg-teal-700 text-white font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className="w-3.5 h-3.5" /> Kiểm tra lại
+            <RefreshCw className={`w-3.5 h-3.5 ${isCheckingMaintenance ? 'animate-spin' : ''}`} />
+            {isCheckingMaintenance ? 'Đang kiểm tra...' : 'Kiểm tra lại'}
           </button>
           <button 
             onClick={handleLogout}
-            className="px-4 py-2.5 bg-rose-500/10 border border-rose-500/20 hover:bg-rose-550/25 text-rose-400 font-bold rounded-xl text-xs transition-all cursor-pointer shadow-sm"
+            className="px-5 py-2.5 bg-rose-500/10 border-2 border-rose-500/30 hover:bg-rose-500/20 text-rose-400 font-extrabold text-xs transition-all cursor-pointer"
           >
             Đăng xuất
           </button>
@@ -499,56 +559,70 @@ export default function App() {
 
       {/* Main Content Arena */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
-        {/* Flat Topbar headers - Responsive height, padding and contents */}
-        <header className="h-16 sm:h-20 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between select-none shrink-0 z-10 shadow-xs">
+        {/* Topbar header */}
+        <header className="h-16 sm:h-20 bg-white border-b-2 border-slate-200 px-4 sm:px-8 flex items-center justify-between select-none shrink-0 z-10">
           <div className="flex flex-col min-w-0">
-            <h1 id="main-content-header-title" className="font-bold text-sm sm:text-lg text-slate-800 tracking-tight flex items-center gap-1.5 truncate">
+            <h1 id="main-content-header-title" className="font-extrabold text-sm sm:text-lg text-slate-900 tracking-tight flex items-center gap-1.5 truncate">
               {getTabTitle()} <span className="text-xs sm:text-sm">✨</span>
             </h1>
-            <p className="hidden sm:block text-[11px] text-slate-400 font-medium">Sóng điện não của bạn hôm nay rất êm dịu và tập trung hiệu quả.</p>
+            <p className="hidden sm:block text-[11px] text-slate-500 font-bold">Cùng rèn luyện thói quen tập trung hiệu quả mỗi ngày.</p>
           </div>
           
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            {/* ADHD Minimalist Focus Mode Toggle Button */}
+            <button
+              onClick={() => setIsAdhdMode(!isAdhdMode)}
+              className={`hidden sm:flex items-center gap-1.5 text-xs px-3 py-1.5 border-2 font-extrabold transition-all cursor-pointer select-none ${
+                isAdhdMode 
+                  ? 'bg-purple-900 text-purple-100 border-purple-950 shadow-xs' 
+                  : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
+              }`}
+              title="Chế độ Tối giản ADHD: Thu gọn chi tiết thừa giúp tập trung cao độ"
+            >
+              <BrainCircuit className="w-4 h-4 text-amber-400" />
+              <span>{isAdhdMode ? 'ADHD Mode: BẬT 🎯' : 'Chế độ ADHD'}</span>
+            </button>
+
             {/* Quick points desktop chip */}
-            <div className="hidden sm:flex items-center gap-1.5 text-xs text-teal-700 bg-teal-50 border border-teal-200/50 px-3 py-1.5 rounded-full font-bold">
-              <Star className="w-3.5 h-3.5 text-teal-600 fill-teal-500/20" />
-              <span>{points}đ</span>
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-amber-900 bg-amber-50 border-2 border-amber-200 px-3 py-1.5 font-bold">
+              <Star className="w-4 h-4 text-amber-600 fill-amber-500" />
+              <span>{points} điểm</span>
             </div>
 
             {/* Mobile State & Points Header Badge */}
             <div className="flex lg:hidden items-center gap-1.5 text-[10px] sm:text-xs">
-              <span className={`font-bold px-2 py-1 rounded-full border ${getStatusColor(currentState)}`}>
+              <span className={`font-bold px-2.5 py-1 border-2 ${getStatusColor(currentState)}`}>
                 {currentState} · {formatTime(sessionSeconds)}
               </span>
-              <div className="flex items-center gap-1 text-[10px] sm:text-xs text-amber-700 bg-amber-50 border border-amber-200/40 px-2 py-1 rounded-full font-bold">
-                <Star className="w-3 h-3 text-amber-600 fill-amber-500/20" />
+              <div className="flex items-center gap-1 text-[10px] sm:text-xs text-amber-900 bg-amber-50 border-2 border-amber-200 px-2 py-1 font-bold">
+                <Star className="w-3 h-3 text-amber-600 fill-amber-500" />
                 <span>{points}đ</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-600 flex items-center justify-center font-bold text-xs sm:text-sm text-white border-2 border-white shadow-sm shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-teal-700 flex items-center justify-center font-extrabold text-xs sm:text-sm text-white border-2 border-slate-900 shrink-0">
                 {getInitials(profile?.full_name)}
               </div>
-              <div className="hidden md:block text-left leading-3">
-                <p className="text-xs font-bold text-slate-800">{profile?.full_name || 'Người dùng'}</p>
-                <span className="text-[9px] text-teal-600 font-semibold">
-                  {profile?.role === 'admin' ? 'Admin' : 'User'} · {profile?.adhd_type || 'Thể Inattentive'}
+              <div className="hidden md:block text-left leading-tight">
+                <p className="text-xs font-extrabold text-slate-900">{profile?.full_name || 'Người dùng'}</p>
+                <span className="text-[10px] text-teal-700 font-bold">
+                  {profile?.role === 'admin' ? 'Quản trị viên' : 'Học viên'} · {profile?.adhd_type || 'Thể Inattentive'}
                 </span>
               </div>
             </div>
           </div>
         </header>
 
-        {/* Global Announcement Marquee (Controlled by Admin) */}
+        {/* Global Announcement Marquee */}
         {(() => {
           const ann = localStorage.getItem('focusglow_global_announcement');
           if (!ann || ann.trim() === '') return null;
           return (
-            <div className="bg-amber-500 text-white py-2 px-6 text-xs font-bold flex items-center justify-between select-none shrink-0 z-20 border-b border-amber-600 shadow-sm">
+            <div className="bg-amber-500 text-slate-950 py-2 px-6 text-xs font-bold flex items-center justify-between select-none shrink-0 z-20 border-b-2 border-amber-600">
               <div className="flex items-center gap-2 overflow-hidden w-full">
-                <span className="bg-amber-700 px-2 py-0.5 rounded text-[9px] uppercase font-extrabold animate-pulse shrink-0">Thông báo hệ thống</span>
-                <marquee className="font-semibold text-white w-full">{ann}</marquee>
+                <span className="bg-slate-950 text-amber-400 px-2 py-0.5 text-[9px] uppercase font-extrabold shrink-0">Thông báo</span>
+                <marquee className="font-bold text-slate-950 w-full">{ann}</marquee>
               </div>
             </div>
           );
@@ -560,7 +634,7 @@ export default function App() {
         </div>
 
         {/* Mobile Bottom Navigation Bar */}
-        <nav id="mobile-bottom-nav" className="lg:hidden fixed bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl h-16 z-40 flex justify-around items-center shadow-[0_8px_30px_rgb(0,0,0,0.08)] px-2">
+        <nav id="mobile-bottom-nav" className="lg:hidden fixed bottom-3 left-3 right-3 bg-white border-2 border-slate-300 h-16 z-40 flex justify-around items-center px-1 shadow-md">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -569,26 +643,16 @@ export default function App() {
                 key={item.id}
                 id={`mobile-nav-${item.id}`}
                 onClick={() => setActiveTab(item.id)}
-                className="flex flex-col items-center justify-center flex-1 h-full py-1 text-center relative focus:outline-none cursor-pointer"
+                className={`flex flex-col items-center justify-center flex-1 h-full py-1 text-center border-b-4 cursor-pointer ${
+                  isActive ? 'border-teal-600 bg-teal-50 text-teal-900' : 'border-transparent text-slate-500'
+                }`}
               >
-                <div className={`p-1.5 rounded-xl transition-all ${
-                  isActive 
-                    ? 'bg-teal-50 text-teal-750 scale-105' 
-                    : 'text-slate-400 hover:text-slate-600'
-                }`}>
-                  <Icon className="w-5 h-5 shrink-0" />
-                </div>
-                <span className={`text-[8px] sm:text-[9px] font-bold mt-0.5 tracking-tight ${
-                  isActive ? 'text-teal-700' : 'text-slate-400'
+                <Icon className="w-5 h-5 shrink-0" />
+                <span className={`text-[9px] font-extrabold mt-0.5 tracking-tight ${
+                  isActive ? 'text-teal-900' : 'text-slate-500'
                 }`}>
                   {item.id === 'dashboard' ? 'Trang chủ' : item.label}
                 </span>
-                {isActive && (
-                  <motion.div 
-                    layoutId="activeDot" 
-                    className="absolute bottom-1 w-1 h-1 bg-teal-600 rounded-full" 
-                  />
-                )}
               </button>
             );
           })}
