@@ -27,106 +27,105 @@ const setLocalDb = (table: string, data: any) => {
   }
 };
 
-// Initialize mock DB data
+// Force reset mock DB data for clean fresh start
 if (isMockSupabase) {
-  console.log('[FocusGlow Mock] Running in client-side localStorage fallback mode.');
+  console.log('[FocusGlow Mock] Resetting mock database to clean state.');
 
-  if (!localStorage.getItem('mock_db_profiles')) {
-    setLocalDb('profiles', [
-      {
-        id: 'mock-admin-id',
-        role: 'admin',
-        full_name: 'Lê Công Trường (lct)',
-        adhd_type: 'Thể Inattentive',
-        points: 120,
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: 'mock-user-id',
-        role: 'user',
-        full_name: 'Nguyễn Văn A',
-        adhd_type: 'Thể Hyperactive',
-        points: 80,
-        created_at: new Date().toISOString(),
-      },
-    ]);
-  }
+  setLocalDb('profiles', [
+    {
+      id: 'mock-admin-id',
+      role: 'admin',
+      full_name: 'Lê Công Trường (lct)',
+      adhd_type: 'Thể Inattentive',
+      points: 0,
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 'mock-user-id',
+      role: 'user',
+      full_name: 'Nguyễn Văn A',
+      adhd_type: 'Thể Hyperactive',
+      points: 0,
+      created_at: new Date().toISOString(),
+    },
+  ]);
 
-  if (!localStorage.getItem('mock_db_tasks')) {
-    setLocalDb('tasks', [
-      {
-        id: 1,
-        user_id: 'mock-admin-id',
-        name: 'Hít thở sâu thả lỏng 2 phút',
-        pts: 15,
-        done: false,
-        icon: '🌬️',
-        category: 'Focus',
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: 2,
-        user_id: 'mock-admin-id',
-        name: 'Lập 1 kế hoạch tiêu điểm hôm nay',
-        pts: 20,
-        done: false,
-        icon: '✍️',
-        category: 'Focus',
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: 3,
-        user_id: 'mock-admin-id',
-        name: 'Giữ tập trung sâu liên tục 5 phút',
-        pts: 30,
-        done: false,
-        icon: '🎯',
-        category: 'Focus',
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: 4,
-        user_id: 'mock-admin-id',
-        name: 'Tránh vào mạng xã hội làm phiền',
-        pts: 25,
-        done: true,
-        icon: '📵',
-        category: 'Routine',
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: 5,
-        user_id: 'mock-admin-id',
-        name: 'Cấp đủ nước cho cơ quan cơ thể',
-        pts: 10,
-        done: true,
-        icon: '💧',
-        category: 'Wellness',
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: 6,
-        user_id: 'mock-admin-id',
-        name: 'Ngồi đúng tư thế tiêu chuẩn vươn vai',
-        pts: 15,
-        done: false,
-        icon: '🪑',
-        category: 'Routine',
-        created_at: new Date().toISOString(),
-      },
-    ]);
-  }
+  setLocalDb('tasks', [
+    {
+      id: 1,
+      user_id: 'mock-admin-id',
+      name: 'Hít thở sâu thả lỏng 2 phút',
+      pts: 15,
+      done: false,
+      icon: '🌬️',
+      category: 'Focus',
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 2,
+      user_id: 'mock-admin-id',
+      name: 'Lập 1 kế hoạch tiêu điểm hôm nay',
+      pts: 20,
+      done: false,
+      icon: '✍️',
+      category: 'Focus',
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 3,
+      user_id: 'mock-admin-id',
+      name: 'Giữ tập trung sâu liên tục 5 phút',
+      pts: 30,
+      done: false,
+      icon: '🎯',
+      category: 'Focus',
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 4,
+      user_id: 'mock-admin-id',
+      name: 'Tránh vào mạng xã hội làm phiền',
+      pts: 25,
+      done: false,
+      icon: '📵',
+      category: 'Routine',
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 5,
+      user_id: 'mock-admin-id',
+      name: 'Cấp đủ nước cho cơ quan cơ thể',
+      pts: 10,
+      done: false,
+      icon: '💧',
+      category: 'Wellness',
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: 6,
+      user_id: 'mock-admin-id',
+      name: 'Ngồi đúng tư thế tiêu chuẩn vươn vai',
+      pts: 15,
+      done: false,
+      icon: '🪑',
+      category: 'Routine',
+      created_at: new Date().toISOString(),
+    },
+  ]);
 
-  if (!localStorage.getItem('mock_db_user_pets')) {
-    setLocalDb('user_pets', [
-      { user_id: 'mock-admin-id', pet_id: 1, level: 1, xp: 72, unlocked: true, status: 'idle' },
-      { user_id: 'mock-admin-id', pet_id: 2, level: 0, xp: 38, unlocked: true, status: 'idle' },
-      { user_id: 'mock-admin-id', pet_id: 3, level: 0, xp: 15, unlocked: true, status: 'idle' },
-      { user_id: 'mock-admin-id', pet_id: 4, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
-      { user_id: 'mock-admin-id', pet_id: 5, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
-      { user_id: 'mock-admin-id', pet_id: 6, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
-    ]);
-  }
+  setLocalDb('user_pets', [
+    { user_id: 'mock-admin-id', pet_id: 1, level: 0, xp: 0, unlocked: true, status: 'idle' },
+    { user_id: 'mock-admin-id', pet_id: 2, level: 0, xp: 0, unlocked: true, status: 'idle' },
+    { user_id: 'mock-admin-id', pet_id: 3, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
+    { user_id: 'mock-admin-id', pet_id: 4, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
+    { user_id: 'mock-admin-id', pet_id: 5, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
+    { user_id: 'mock-admin-id', pet_id: 6, level: 0, xp: 0, unlocked: false, status: 'sleeping' },
+  ]);
+
+  try {
+    localStorage.removeItem('focusglow_zoo_purchased');
+    localStorage.removeItem('focusglow_zoo_equipped');
+  } catch (err) {}
 }
 
 // Mock auth handlers

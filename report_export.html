@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Báo cáo Nền tảng FocusGlow - PDF Export</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background-color: #ffffff;
+      line-height: 1.6;
+      font-size: 13px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .no-print-bar {
+      position: sticky;
+      top: 0;
+      background: #0f766e;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      z-index: 9999;
+      font-size: 14px;
+    }
+
+    .btn-print {
+      background: #ffffff;
+      color: #0f766e;
+      border: 2px solid #ffffff;
+      padding: 8px 20px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .btn-print:hover {
+      background: #f0fdf4;
+      color: #115e59;
+    }
+
+    @media print {
+      .no-print-bar {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 24px;
+    }
+
+    .header-banner {
+      border: 3px solid #0f172a;
+      background: #f8fafc;
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0d9488;
+      margin-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 11px;
+      font-style: italic;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 14px;
+    }
+
+    .card-box {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .highlight-box {
+      border: 2px solid #0d9488;
+      background: #f0fdf4;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .diagram-box {
+      border: 2px solid #4338ca;
+      background: #e0e7ff;
+      padding: 18px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: #1e1b4b;
+      white-space: pre-wrap;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      margin-bottom: 24px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 2px solid #e2e8f0;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div><strong>📄 FocusGlow - Báo Cáo Dự Án Chuẩn PDF</strong> (Bấm nút bên phải để tải xuống / in PDF)</div>
+    <button class="btn-print" onclick="window.print()">🖨️ XUẤT CHUẨN FILE PDF</button>
+  </div>
+
+  <div class="container">
+    <div class="header-banner">
+      <h1>BÁO CÁO DỰ ÁN NỀN TẢNG FOCUSGLOW</h1>
+      <div class="subtitle">Hệ thống Tự động Phát hiện, Dự đoán Mất tập trung &amp; Tái khôi phục Chú ý cho Người ADHD</div>
+      <div class="tagline">(EEG Neurofeedback, Cognitive Training &amp; Gamification Platform)</div>
+    </div>
+
+    <div class="card-box">
+      <strong>📌 THÔNG TIN TỔNG QUAN DỰ ÁN</strong>
+      <ul>
+        <li><strong>Tên nền tảng:</strong> FocusGlow (Nền tảng Rèn luyện Chú ý &amp; Phản hồi Sinh học Thần kinh)</li>
+        <li><strong>Lĩnh vực ứng dụng:</strong> EdTech (Công nghệ Giáo dục) &amp; MedTech (Công nghệ Y tế Thần kinh)</li>
+        <li><strong>Đối tượng mục tiêu:</strong> Học sinh, sinh viên, người làm việc trí óc và người mắc chứng ADHD.</li>
+        <li><strong>Mục tiêu cốt lõi:</strong> Phát hiện &amp; Dự đoán sự mất tập trung ➔ Lôi kéo &amp; Tái khôi phục chú ý qua Game &amp; Vườn thú Dopamine.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">🎯 I. SỨ MỆNH VÀ MỤC TIÊU CỐT LÕI CỦA NỀN TẢNG</div>
+    <p>Nền tảng FocusGlow giải quyết triệt để bài toán mất tập trung, xao nhãng và trì hoãn bằng quy trình 2 giai đoạn khép kín tự động:</p>
+
+    <div class="diagram-box">
+📡 Tín hiệu Điện não đồ (EEG Alpha / Beta / Theta)
+   │
+   ▼
+🔎 GIAI ĐOẠN 1: PHÁT HIỆN &amp; DỰ ĐOÁN (Theta Spikes / Focus Score &lt; 28)
+   │
+   ▼
+⚡ KÍCH HOẠT CẢNH BÁO TẮT TẬP TRUNG
+   │
+   ▼
+🎮 GIAI ĐOẠN 2: HỆ THỐNG GAME LÔI KÉO CHÚ Ý (10 Cognitive Games &amp; 3D Pet Garden)
+   │
+   ▼
+🏆 TÁI KHÔI PHỤC TRẠNG THÁI TẬP TRUNG SÂU (High Alpha &amp; Beta Flow State)
+    </div>
+
+    <div class="highlight-box">
+      <strong>🔎 GIAI ĐOẠN 1: PHÁT HIỆN VÀ DỰ ĐOÁN TRẠNG THÁI MẤT TẬP TRUNG (DETECTION &amp; PREDICTION)</strong>
+      <ol>
+        <li><strong>Phân tích Tín hiệu Sóng não Thời gian thực (Real-time EEG Spectrum):</strong>
+          <ul>
+            <li><strong>Sóng Theta (4–8 Hz):</strong> Gia tăng mạnh khi bộ não rơi vào trạng thái mơ màng, xao nhãng hoặc kiệt sức thần kinh.</li>
+            <li><strong>Sóng Beta (13–30 Hz):</strong> Giảm sụt khi khả năng tư duy và tập trung chủ động bị suy yếu.</li>
+            <li><strong>Sóng Alpha (8–12 Hz):</strong> Đo lường trạng thái tĩnh tâm, thư giãn và cân bằng cảm xúc.</li>
+          </ul>
+        </li>
+        <li><strong>Thuật toán Tính toán Chỉ số Tập trung (Focus Score 0 - 100):</strong> Thuật toán liên tục tính toán phản hồi sinh học thời gian thực. Khi <strong>Focus Score &lt; 28 điểm</strong>, hệ thống tự động gắn nhãn trạng thái <strong>Distracted (Mất tập trung hoàn toàn)</strong>.</li>
+        <li><strong>Dự đoán Nguy cơ Xao nhãng Thần kinh (Prediction Model):</strong> Dựa trên tần suất dao động ngẫu nhiên và biên độ gia tăng đột biến của dải sóng Theta (Theta Spikes), hệ thống đưa ra dự đoán nguy cơ người dùng sắp mất khả năng duy trì sự chú ý, từ đó phát tín hiệu can thiệp sớm.</li>
+      </ol>
+    </div>
+
+    <div class="highlight-box" style="border-color: #7c3aed; background: #faf5ff;">
+      <strong>🎮 GIAI ĐOẠN 2: LÔI KÉO VÀ TÁI KHÔI PHỤC SỰ TẬP TRUNG (RE-ENGAGEMENT &amp; COGNITIVE RECOVERY)</strong>
+      <p>Ngay khi phát hiện xao nhãng, FocusGlow kích hoạt ngay lập tức cơ chế Lôi kéo sự chú ý để đưa người dùng quay lại trạng thái học tập/làm việc:</p>
+      <ol>
+        <li><strong>Hệ thống 10 Trò chơi Trí não Nhận thức (10 Cognitive Games):</strong>
+          <ul>
+            <li><strong>Rèn luyện Phản xạ &amp; Lọc Xao Nhãng:</strong> <em>Go/No-Go</em> (Kiềm chế bốc đồng), <em>Color Match</em> (Hiệu ứng Stroop), <em>Reaction Test</em> (Tốc độ phản xạ ms).</li>
+            <li><strong>Thử thách Trí nhớ &amp; Lô-gíc:</strong> <em>Memory Cards</em> (Ghép cặp 3x4), <em>Sequence Memory</em> (Simon Says), <em>Pattern Completion</em> (Suy luận quy luật), <em>Math Rush</em> (Tính nhẩm 30s).</li>
+            <li><strong>Tương tác Arcade Thư giãn:</strong> <em>Catch the Object</em> (Hứng táo &amp; sao vàng), <em>Balloon Pop</em> (Bóp bóng giải trí).</li>
+            <li><em>Cơ chế lôi kéo:</em> Game nhịp độ nhanh (20-30s/lượt) hỗ trợ phím tắt nhạy (Phím 1-4, A/D), tạo cảm giác chơi game giải trí nhưng thực chất ép bộ não bật lại phản xạ tập trung cao độ.</li>
+          </ul>
+        </li>
+        <li><strong>Vòng lặp Thưởng Dopamine &amp; Vườn Thú 3D Isometric:</strong> Vượt qua thử thách game hoặc khôi phục chỉ số tập trung sẽ được thưởng điểm Focus Points. Điểm dùng để giải cứu &amp; nuôi dưỡng 6 linh vật thú cưng (Mèo Mây, Thỏ Sao, Cáo Lửa, Gấu Bắc, Chim Thiên, Rồng Xanh). Chuyển hóa áp lực "phải tập trung" thành trải nghiệm hào hứng "tích điểm nuôi thú cưng".</li>
+      </ol>
+    </div>
+
+    <div class="section-title">🛠️ II. KIẾN TRÚC CÔNG NGHỆ VÀ HẠ TẦNG DỰ ÁN</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Thành phần</th>
+          <th>Công nghệ sử dụng</th>
+          <th>Mô tả &amp; Vai trò</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend Core</strong></td>
+          <td>React 18, Vite, TypeScript</td>
+          <td>Đảm bảo tốc độ phản hồi ms, giao diện mượt mà, định kiểu dữ liệu chặt chẽ.</td>
+        </tr>
+        <tr>
+          <td><strong>Styling &amp; Animation</strong></td>
+          <td>TailwindCSS, Motion (Framer)</td>
+          <td>Thiết kế giao diện vuông vức Sharp UI, hiệu ứng chuyển cảnh mềm mại, hỗ trợ ADHD.</td>
+        </tr>
+        <tr>
+          <td><strong>Database &amp; Auth</strong></td>
+          <td>Supabase (PostgreSQL), Auth</td>
+          <td>Quản lý tài khoản, mã hóa mật khẩu, phân quyền RLS, đồng bộ dữ liệu thời gian thực.</td>
+        </tr>
+        <tr>
+          <td><strong>Backend Express</strong></td>
+          <td>Node.js Express Server</td>
+          <td>Phục vụ API điều phối quản trị (/api/admin/*), theo dõi chỉ số hạ tầng máy chủ.</td>
+        </tr>
+        <tr>
+          <td><strong>Icons &amp; Assets</strong></td>
+          <td>Lucide React, Dynamic SVG</td>
+          <td>Biểu tượng trực quan, đồ họa 3D Isometric cho Vườn thú thần kỳ.</td>
+        </tr>
+        <tr>
+          <td><strong>Deployment</strong></td>
+          <td>Vercel Serverless Ready</td>
+          <td>Hỗ trợ triển khai CI/CD tự động lên đám mây Vercel.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">🎨 III. THIẾT KẾ TRẢI NGHIỆM ĐẶC BIỆT CHO NGUỜI ADHD</div>
+    <div class="card-box">
+      <ol>
+        <li><strong>Phong cách Sharp UI (Vuông Vức High-Contrast):</strong> Loại bỏ bo góc rườm rà, sử dụng các đường viền vuông chữ nhật border-2 rõ ràng giúp mắt người dùng dễ định vị không gian.</li>
+        <li><strong>Chế Độ Tối Giản ADHD (ADHD Focus Mode Toggle):</strong> Tích hợp nút bật/tắt 🎯 Chế độ ADHD ngay trên thanh Topbar giúp thu gọn các yếu tố xao nhãng.</li>
+        <li><strong>Phân Loại Màu Trạng Thái Tâm Lý Nhẹ Nhàng:</strong> Deep Focus (Tím thạch anh), Focusing (Xanh ngọc lục bảo), Distracted (Hồng sương dịu mát).</li>
+        <li><strong>Phím Tắt Thao Tác Tốc Độ High-Speed:</strong> Hỗ trợ đầy đủ phím số 1, 2, 3, 4, các phím điều hướng A, D, ←, → giúp người ADHD không bị đứt gãy mạch tư duy khi chơi game.</li>
+      </ol>
+    </div>
+
+    <div class="section-title">🛡️ IV. CỔNG QUẢN TRỊ VIÊN HỆ THỐNG (ADMIN PORTAL)</div>
+    <ul>
+      <li><strong>Giám sát Máy chủ Real-time:</strong> Mô phỏng CPU load, RAM usage, Latency và tổng số học viên đang hoạt động.</li>
+      <li><strong>Quản lý Học viên:</strong> Cấp tài khoản mới, xem chi tiết tiến trình, cấp lại mật khẩu và xóa tài khoản.</li>
+      <li><strong>Đồng bộ Bảo trì Tức thì (Maintenance Mode):</strong> Tự động phát sự kiện đồng bộ toàn hệ thống khóa quyền truy cập người dùng khi nâng cấp.</li>
+      <li><strong>Sự kiện Nhân đôi Dopamine:</strong> Nhân 2 tốc độ thưởng điểm toàn hệ thống để kích thích tinh thần rèn luyện.</li>
+      <li><strong>Nhật ký Audit Logs:</strong> Ghi chép lịch sử mọi thao tác điều hành của Admin.</li>
+    </ul>
+
+    <div class="section-title">🏆 V. KẾT LUẬN</div>
+    <p>Nền tảng <strong>FocusGlow</strong> giải quyết trọn vẹn bài toán mất tập trung ở người ADHD nhờ quy trình 2 bước vững chắc: <strong>"Phát hiện &amp; Dự đoán xao nhãng từ sớm ➔ Lôi kéo và Tái khôi phục sự chú ý thông qua Hệ thống Game &amp; Vườn thú Dopamine"</strong>. Đây là giải pháp kết hợp hoàn hảo giữa Khoa học thần kinh, Công nghệ phần mềm và Tâm lý học ứng dụng.</p>
+
+    <div class="footer">
+      BÁO CÁO DỰ ÁN FOCUSGLOW · TỰ ĐỘNG XUẤT CHUẨN FILE PDF · 2026
+    </div>
+  </div>
+
+</body>
+</html>

@@ -33,12 +33,12 @@ import {
 const RANDOM_WALK_AMP = 14;
 
 const defaultPetsTemplate: Pet[] = [
-  { id: 1, name: 'Mèo Mây', emoji: '🐱', status: 'idle', xp: 72, level: 1, unlocked: true, locked: false, stages: ['🥚', '🐱', '🦁', '👑'], color: 'bg-purple-100 text-purple-700', description: 'Chú mèo siêu bám dính thần kỳ, thích vồ tinh tinh tập trung.' },
-  { id: 2, name: 'Thỏ Sao', emoji: '🐰', status: 'idle', xp: 38, level: 0, unlocked: true, locked: false, stages: ['🥚', '🐰', '🐰', '🛸'], color: 'bg-sky-100 text-sky-700', description: 'Đến từ hành tinh xoa bóng, biết nhảy lùi tránh sóng xao nhãng.' },
-  { id: 3, name: 'Cáo Lửa', emoji: '🦊', status: 'idle', xp: 15, level: 0, unlocked: true, locked: false, stages: ['🥚', '🦊', '🦊', '🔥'], color: 'bg-amber-100 text-amber-700', description: 'Biết sưởi ấm vùng suy nghĩ tiêu cực, giữ nhịp sâutinh thần năng nổ.' },
-  { id: 4, name: 'Gấu Bắc', emoji: '🐻', status: 'sleeping', xp: 0, level: 0, unlocked: false, locked: true, stages: ['🥚', '🐻', '🐻', '👑'], color: 'bg-slate-100 text-slate-700', description: 'U lì nhưng cực khỏe mạnh, giúp đè bẹp những ý nghĩ trì hoãn.' },
-  { id: 5, name: 'Chim Thiên', emoji: '🐦', status: 'sleeping', xp: 0, level: 0, unlocked: false, locked: true, stages: ['🥚', '🐦', '🦅', '👑'], color: 'bg-rose-100 text-rose-700', description: 'Bay lượn trên cao hót líu lo, báo hiệu mức xao lãng thần kinh đột biến.' },
-  { id: 6, name: 'Rồng Xanh', emoji: '🐲', status: 'sleeping', xp: 0, level: 0, unlocked: false, locked: true, stages: ['🥚', '🐲', '🐉', '👑'], color: 'bg-teal-100 text-teal-700', description: 'Thần thú bảo vật của khu vườn thiền định, biểu trưng của ý chí kiên định.' },
+  { id: 1, name: 'Mèo Mây', emoji: '🐱', status: 'idle', xp: 72, level: 1, unlocked: true, locked: false, unlockCost: 0, stages: ['🥚', '🐱', '🦁', '👑'], color: 'bg-purple-100 text-purple-700', description: 'Chú mèo siêu bám dính thần kỳ, thích vồ tinh tinh tập trung.' },
+  { id: 2, name: 'Thỏ Sao', emoji: '🐰', status: 'idle', xp: 38, level: 0, unlocked: true, locked: false, unlockCost: 0, stages: ['🥚', '🐰', '🐰', '🛸'], color: 'bg-sky-100 text-sky-700', description: 'Đến từ hành tinh xoa bóng, biết nhảy lùi tránh sóng xao nhãng.' },
+  { id: 3, name: 'Cáo Lửa', emoji: '🦊', status: 'idle', xp: 15, level: 0, unlocked: false, locked: true, unlockCost: 200, stages: ['🥚', '🦊', '🦊', '🔥'], color: 'bg-amber-100 text-amber-700', description: 'Biết sưởi ấm vùng suy nghĩ tiêu cực, giữ nhịp sâu tinh thần năng nổ.' },
+  { id: 4, name: 'Gấu Bắc', emoji: '🐻', status: 'sleeping', xp: 0, level: 0, unlocked: false, locked: true, unlockCost: 450, stages: ['🥚', '🐻', '🐻', '👑'], color: 'bg-slate-100 text-slate-700', description: 'U lì nhưng cực khỏe mạnh, giúp đè bẹp những ý nghĩ trì hoãn.' },
+  { id: 5, name: 'Chim Thiên', emoji: '🐦', status: 'sleeping', xp: 0, level: 0, unlocked: false, locked: true, unlockCost: 900, stages: ['🥚', '🐦', '🦅', '👑'], color: 'bg-rose-100 text-rose-700', description: 'Bay lượn trên cao hót líu lo, báo hiệu mức xao lãng thần kinh đột biến.' },
+  { id: 6, name: 'Rồng Xanh', emoji: '🐲', status: 'sleeping', xp: 0, level: 0, unlocked: false, locked: true, unlockCost: 2000, stages: ['🥚', '🐲', '🐉', '👑'], color: 'bg-teal-100 text-teal-700', description: 'Thần thú bảo vật của khu vườn thiền định, biểu trưng của ý chí kiên định.' },
 ];
 
 export default function App() {
@@ -47,9 +47,11 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<any>(null);
   const isDataLoaded = useRef(false);
+  const focusSecsAccRef = useRef(0);
+  const distractedSecsAccRef = useRef(0);
 
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [points, setPoints] = useState(120);
+  const [points, setPoints] = useState(0);
   const [focusScore, setFocusScore] = useState(74);
   const [currentState, setCurrentState] = useState<FocusState>('Focusing');
   const [isSimulating, setIsSimulating] = useState(true);
@@ -137,7 +139,7 @@ export default function App() {
 
             if (currentProfile) {
               setProfile(currentProfile);
-              setPoints(currentProfile.points ?? 120);
+              setPoints(currentProfile.points ?? 0);
             }
 
             // Fetch Tasks
@@ -193,7 +195,7 @@ export default function App() {
         setProfile(null);
         setTasks([]);
         setPets(defaultPetsTemplate);
-        setPoints(120);
+        setPoints(0);
         isDataLoaded.current = false;
         setLoading(false);
       }
@@ -338,11 +340,37 @@ export default function App() {
       // Multiplier event active check
       const isDoubleXp = localStorage.getItem('focusglow_double_xp') === 'true';
       const multiplier = isDoubleXp ? 2 : 1;
+      const stepSeconds = intervalMs / 1000;
 
       if (status === 'Deep Focus') {
-        setPoints(pts => pts + (2 * multiplier));
+        distractedSecsAccRef.current = 0;
+        focusSecsAccRef.current += stepSeconds;
+        if (focusSecsAccRef.current >= 15) {
+          const earned = Math.floor(focusSecsAccRef.current / 15);
+          focusSecsAccRef.current %= 15;
+          setPoints(pts => pts + (earned * multiplier));
+        }
       } else if (status === 'Focusing') {
-        setPoints(pts => pts + (1 * multiplier));
+        distractedSecsAccRef.current = 0;
+        focusSecsAccRef.current += stepSeconds;
+        if (focusSecsAccRef.current >= 30) {
+          const earned = Math.floor(focusSecsAccRef.current / 30);
+          focusSecsAccRef.current %= 30;
+          setPoints(pts => pts + (earned * multiplier));
+        }
+      } else if (status === 'Distracted') {
+        focusSecsAccRef.current = 0;
+        distractedSecsAccRef.current += stepSeconds;
+        // Trừ 1 điểm mỗi 10 giây xao nhãng liên tục (không để điểm bị âm)
+        if (distractedSecsAccRef.current >= 10) {
+          const penalty = Math.floor(distractedSecsAccRef.current / 10);
+          distractedSecsAccRef.current %= 10;
+          setPoints(pts => Math.max(0, pts - penalty));
+        }
+      } else {
+        // Neutral state: bleed off partial focus seconds
+        distractedSecsAccRef.current = 0;
+        focusSecsAccRef.current = Math.max(0, focusSecsAccRef.current - stepSeconds);
       }
 
       setHistory(prev => {

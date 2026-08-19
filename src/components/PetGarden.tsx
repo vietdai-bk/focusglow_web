@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Pet, FocusState } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
-import { Clover, Lock, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
+import { Clover, Lock, Sparkles, TrendingUp } from 'lucide-react';
 
 interface PetGardenProps {
   pets: Pet[];
@@ -88,6 +88,21 @@ export default function PetGarden({
     }, 3000);
   };
 
+  const FEED_COST = 30; // Cost to feed a pet
+
+  // Helper to get pet unlock cost
+  const getPetUnlockCost = (petId: number) => {
+    const costMap: Record<number, number> = {
+      1: 0,
+      2: 0,
+      3: 200,
+      4: 450,
+      5: 900,
+      6: 2000
+    };
+    return costMap[petId] ?? 300;
+  };
+
   // Interact: Feed Pet
   const handleFeedPet = (petId: number) => {
     const pet = pets.find(p => p.id === petId);
@@ -96,13 +111,13 @@ export default function PetGarden({
       showNotification('Hãy mở khóa thú cưng này trước!');
       return;
     }
-    if (points < 15) {
-      showNotification('Không đủ Focus Points! Tập trung để tích lũy thêm.');
+    if (points < FEED_COST) {
+      showNotification(`Cần ${FEED_COST} Focus Points để chăm sóc thú cưng! Bạn đang có ${points}đ.`);
       return;
     }
 
     // Deduct points
-    setPoints(prev => Math.max(0, prev - 15));
+    setPoints(prev => Math.max(0, prev - FEED_COST));
 
     // Spawn grain visually near the pet's current or baseline position
     const base = petPositions[petId] || getPetAnchor(petId, pets.findIndex(p => p.id === petId));
@@ -120,7 +135,7 @@ export default function PetGarden({
     // Update pet state to eating, increase XP, level up if xp reaches 100
     setPets(prev => prev.map(p => {
       if (p.id === petId) {
-        let nextXp = p.xp + 22;
+        let nextXp = p.xp + 25;
         let nextLevel = p.level;
         let didLevelUp = false;
 
@@ -136,9 +151,9 @@ export default function PetGarden({
           // Clear visual food
           setFoods(fPrev => fPrev.filter(f => f.id !== newFoodId));
           if (didLevelUp) {
-            showNotification(`Chúc mừng! ${p.name} đã tiến hóa đạt Cấp ${nextLevel}! 🎉`);
+            showNotification(`Chúc mừng! ${p.name} đã tiến hóa đạt Cấp ${nextLevel + 1}! 🎉`);
           } else {
-            showNotification(`${p.name} đang ăn hạt mầm và tăng +22 XP! 🌱`);
+            showNotification(`${p.name} đang ăn hạt mầm và tăng +25 XP! 🌱`);
           }
         }, 2000);
 
@@ -157,26 +172,23 @@ export default function PetGarden({
   const handleUnlockPet = (petId: number) => {
     const pet = pets.find(p => p.id === petId);
     if (!pet) return;
-    if (points < 180) {
-      showNotification(`Mở khóa cần 180 Focus Points. Bạn đang có ${points} đ.`);
+
+    const unlockCost = p.unlockCost ?? getPetUnlockCost(petId);
+
+    if (points < unlockCost) {
+      showNotification(`Mở khóa ${pet.name} cần ${unlockCost} Focus Points. Bạn đang có ${points} đ.`);
       return;
     }
 
-    setPoints(prev => Math.max(0, prev - 180));
+    setPoints(prev => Math.max(0, prev - unlockCost));
     setPets(prev => prev.map(p => p.id === petId ? { ...p, unlocked: true, locked: false, status: 'idle', xp: 10 } : p));
     showNotification(`Chúc mừng! Bạn đã giải cứu thành công ${pet.name}! 🌟`);
   };
 
   const getIsoPos = (x: number, y: number) => {
-    // Normalizing inputs target box (320x160) onto Isometric diamond coordinates on 480x250 SVG matrix
-    // Top is (240, 15)
-    // Left is (30, 110)
-    // Right is (450, 110)
-    // Bottom is (240, 205)
     const screenX = 240 + (x * 0.7) - (y * 1.4);
     const screenY = 20 + (x * 0.31) + (y * 0.62);
     
-    // Return relative percents so it scales elegantly across responsive widths
     const percentX = (screenX / 480) * 100;
     const percentY = (screenY / 250) * 100;
     
@@ -185,7 +197,6 @@ export default function PetGarden({
 
   const getStyleForIso = (x: number, y: number) => {
     const pos = getIsoPos(x, y);
-    // Sort depth seamlessly through dynamic CSS z-index based on physical layout depth
     const depth = Math.floor(y + 10);
     return {
       left: pos.x,
@@ -215,6 +226,7 @@ export default function PetGarden({
         {/* Compact Grid Preview - perfect for Dashboard Layout */}
         <div className="grid grid-cols-3 gap-2.5">
           {pets.map((p) => {
+            const unlockCost = p.unlockCost ?? getPetUnlockCost(p.id);
             return (
               <motion.div
                 key={p.id}
@@ -240,7 +252,7 @@ export default function PetGarden({
                   {p.name}
                 </div>
                 <div className="text-[9px] text-slate-500 font-bold mt-1">
-                  {p.locked ? 'Đang khóa' : `Cấp ${p.level + 1}`}
+                  {p.locked ? `Cần ${unlockCost}đ` : `Cấp ${p.level + 1}`}
                 </div>
                 
                 {/* Embedded quick feed indicator */}
@@ -256,7 +268,7 @@ export default function PetGarden({
 
         <div className="text-[11px] text-slate-700 font-bold text-center flex items-center justify-center gap-1.5 bg-slate-100 border border-slate-200 py-2">
           <Clover className="w-3.5 h-3.5 text-teal-600 animate-spin" />
-          Mẹo: Nhấn vào thú cưng để cho ăn hạt mầm (-15đ) và nâng cấp!
+          Mẹo: Nhấn vào thú cưng để cho ăn hạt mầm (-{FEED_COST}đ) và nâng cấp!
         </div>
       </div>
     );
@@ -299,8 +311,8 @@ export default function PetGarden({
           )}
         </AnimatePresence>
 
-        {/* Improved 3D Isometric Floating block Sandbox */}
-        <div className="w-full aspect-[480/250] relative bg-linear-gradient-to-b from-sky-100/10 to-teal-900/5 border-2 border-slate-300 overflow-hidden flex items-center justify-center max-w-4xl mx-auto">
+        {/* 3D Isometric Floating block Sandbox */}
+        <div className="w-full aspect-[480/250] relative bg-gradient-to-b from-sky-100/10 to-teal-900/5 border-2 border-slate-300 overflow-hidden flex items-center justify-center max-w-4xl mx-auto">
           
           {/* Clouds drifting around the floating block island */}
           <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden opacity-60">
@@ -325,46 +337,39 @@ export default function PetGarden({
           {/* 3D Floating Soil block rendering with custom vectors */}
           <svg viewBox="0 0 480 250" className="w-full h-full absolute inset-0 select-none z-0">
             <defs>
-              {/* Lush Green grass top gradient */}
               <linearGradient id="grassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#4ade80" />
                 <stop offset="50%" stopColor="#22c55e" />
                 <stop offset="100%" stopColor="#15803d" />
               </linearGradient>
 
-              {/* Lighter middle grass layer gradient for depth */}
               <linearGradient id="grassGradInner" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#86efac" />
                 <stop offset="100%" stopColor="#22c55e" />
               </linearGradient>
               
-              {/* Left Dirt Shadow polygon gradient */}
               <linearGradient id="dirtLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#78350f" />
                 <stop offset="100%" stopColor="#451a03" />
               </linearGradient>
 
-              {/* Right Dirt texture polygon gradient */}
               <linearGradient id="dirtRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#92400e" />
                 <stop offset="100%" stopColor="#5c2d10" />
               </linearGradient>
 
-              {/* Magical Healing Water pond colors */}
               <radialGradient id="waterGrad" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#38bdf8" />
                 <stop offset="75%" stopColor="#0284c7" />
                 <stop offset="100%" stopColor="#0369a1" />
               </radialGradient>
 
-              {/* Waterfall flowing colors */}
               <linearGradient id="waterfallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.9" />
                 <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0.95" />
               </linearGradient>
 
-              {/* Wooden rustic fence shades */}
               <linearGradient id="fenceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#d97706" />
                 <stop offset="50%" stopColor="#b45309" />
@@ -388,25 +393,23 @@ export default function PetGarden({
             {/* Green core grassy platform (Isometric Plane) */}
             <polygon points="240,15 450,110 240,205 30,110" fill="url(#grassGrad)" stroke="#047857" strokeWidth="1.2" />
 
-            {/* Grassy Layer Inner Elevation (Depth Detail to make it look premium & juicy) */}
+            {/* Grassy Layer Inner Elevation */}
             <polygon points="240,25 435,110 240,195 45,110" fill="url(#grassGradInner)" opacity="0.85" />
 
-            {/* Subtle soft isometric lines on grid */}
+            {/* Soft isometric lines */}
             <path d="M 135 62.5 L 345 157.5 M 56 98 L 266 193 M 345 62.5 L 135 157.5 M 424 98 L 214 193" stroke="#ffffff" strokeWidth="1" opacity="0.12" />
 
-            {/* Cobblestone diagonal path for animals */}
+            {/* Cobblestone path */}
             <ellipse cx="215" cy="118" rx="7" ry="3" fill="#64748b" opacity="0.7" />
             <ellipse cx="230" cy="132" rx="9" ry="4" fill="#475569" opacity="0.7" />
             <ellipse cx="192" cy="142" rx="8" ry="3.5" fill="#64748b" opacity="0.7" />
             <ellipse cx="208" cy="158" rx="10" ry="4.5" fill="#475569" opacity="0.7" />
             <ellipse cx="168" cy="165" rx="6" ry="3.5" fill="#94a3b8" opacity="0.6" />
 
-            {/* Beautiful 3D Wooden Fence bọc bên trái cạnh sau (30,110 -> 240,15) */}
+            {/* 3D Wooden Fence Left */}
             <g id="left-boundary-fences">
-              {/* Back links rail */}
               <polygon points="30,100 240,5 240,8 30,103" fill="#92400e" opacity="0.9" />
               <polygon points="30,93 240,-2 240,1 30,96" fill="#78350f" opacity="0.9" />
-              {/* Cột gỗ dọc tỉ mỉ dựng đứng */}
               <rect x="29" y="90" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
               <rect x="71" y="71" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
               <rect x="113" y="52" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
@@ -415,12 +418,10 @@ export default function PetGarden({
               <rect x="238" y="-5" width="4" height="21" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.7" />
             </g>
 
-            {/* Beautiful 3D Wooden Fence bọc bên phải cạnh sau (240,15 -> 450,110) */}
+            {/* 3D Wooden Fence Right */}
             <g id="right-boundary-fences">
-              {/* Back links rail */}
               <polygon points="240,5 450,100 450,103 240,8" fill="#92400e" opacity="0.9" />
               <polygon points="240,-2 450,93 450,96 240,1" fill="#78350f" opacity="0.9" />
-              {/* Cột gỗ dọc tỉ mỉ dựng đứng */}
               <rect x="281" y="14" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
               <rect x="323" y="33" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
               <rect x="365" y="52" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
@@ -428,17 +429,14 @@ export default function PetGarden({
               <rect x="448" y="90" width="3" height="20" rx="1" fill="url(#fenceGrad)" stroke="#451a03" strokeWidth="0.5" />
             </g>
 
-            {/* Animated blue therapeutic mind pond on left side */}
+            {/* Mind pond */}
             <ellipse cx="125" cy="90" rx="30" ry="14" fill="url(#waterGrad)" stroke="#22d3ee" strokeWidth="1.2" />
             <ellipse cx="128" cy="88" rx="18" ry="6" fill="#ffffff" opacity="0.3" />
 
-            {/* Scenic Small Cascading Waterfall pouring down into the abyss on the left margin (at x=45, y=116) */}
+            {/* Waterfall */}
             <g id="waterfall">
-              {/* Water Stream overflowing from grass edge */}
               <path d="M 40,114 Q 45,117 48,114 L 46,125 Q 43,123 38,125 Z" fill="#0ea5e9" opacity="0.8" />
-              {/* The major vertical white blue water curtain pouring downwards */}
               <polygon points="41,116 48,114 48,185 41,189" fill="url(#waterfallGrad)" />
-              {/* Waterfall splash sparkles below */}
               <ellipse cx="44.5" cy="187" rx="8" ry="2.5" fill="#ffffff" opacity="0.75" />
               <circle cx="41" cy="184" r="1.5" fill="#f0f9ff" />
               <circle cx="47" cy="185" r="1.2" fill="#e0f2fe" />
@@ -446,14 +444,14 @@ export default function PetGarden({
             </g>
           </svg>
 
-          {/* Decorative beautiful 3D isometric sprites */}
+          {/* Decorative 3D isometric sprites */}
           <div className="absolute font-sans select-none text-xl sm:text-3xl pointer-events-none" style={{ ...getStyleForIso(15, 15), transform: 'translate(-50%, -85%)' }}>🌲</div>
           <div className="absolute font-sans select-none text-xl sm:text-3xl pointer-events-none" style={{ ...getStyleForIso(280, 20), transform: 'translate(-50%, -85%)' }}>🌸</div>
           <div className="absolute font-sans select-none text-lg sm:text-2xl pointer-events-none" style={{ ...getStyleForIso(20, 120), transform: 'translate(-50%, -85%)' }}>🪴</div>
           <div className="absolute font-sans select-none text-sm sm:text-xl pointer-events-none" style={{ ...getStyleForIso(260, 120), transform: 'translate(-50%, -85%)' }}>🍄</div>
           <div className="absolute font-sans select-none text-[11px] sm:text-lg pointer-events-none" style={{ ...getStyleForIso(120, 85), transform: 'translate(-50%, -100%)' }}>🪷</div>
 
-          {/* Real-time bio-feedback bio-light particles ascending from ground on focus status */}
+          {/* Bio-light particles ascending on focus status */}
           {(currentState === 'Deep Focus' || currentState === 'Focusing') && (
             <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden">
               {[...Array(6)].map((_, i) => (
@@ -485,7 +483,7 @@ export default function PetGarden({
             </div>
           )}
 
-          {/* Render spawned seeds descending onto isometric block ground */}
+          {/* Render spawned seeds descending onto ground */}
           <AnimatePresence>
             {foods.map((food) => {
               const isoStyle = getStyleForIso(food.x, food.y);
@@ -510,15 +508,13 @@ export default function PetGarden({
             })}
           </AnimatePresence>
 
-          {/* Roaming Unlocked Pets utilizing 3D physics updates and vertical bounding shadows */}
+          {/* Roaming Unlocked Pets */}
           {pets.map((p, idx) => {
             if (p.locked) return null;
             
-            // Fixed clean non-overlapping coordinates according to ID or current walked position
             const base = getPetAnchor(p.id, idx);
             const currentPos = petPositions[p.id] || base;
             
-            // Vertical physics height offset relative to gravity coordinates
             let physicalYOffset = 0;
             let rotateVal = 0;
             let emotionBubble = "";
@@ -536,11 +532,10 @@ export default function PetGarden({
               rotateVal = idx % 2 === 0 ? 6 : -6;
               emotionBubble = "🎵☘️💬🌟".charAt(idx % 4);
             } else if (currentState === 'Distracted') {
-              physicalYOffset = 2; // sleepy low weight coordinate
+              physicalYOffset = 2;
               rotateVal = 0;
               emotionBubble = "💤";
             } else {
-              // Neutral State
               emotionBubble = idx % 3 === 0 ? "❤️" : "";
             }
 
@@ -558,14 +553,14 @@ export default function PetGarden({
                 transition={{
                   type: 'tween',
                   ease: 'easeInOut',
-                  duration: p.status === 'eating' ? 1.5 : 4.0, // Swifter moving to food, gentle glides during wandering
+                  duration: p.status === 'eating' ? 1.5 : 4.0,
                 }}
                 style={{ 
                   transform: 'translate(-50%, -100%)',
                   zIndex: isoStyle.zIndex
                 }}
               >
-                {/* Glowing Aura ring beneath the pet during focus state representing aura power */}
+                {/* Glowing Aura ring */}
                 {(currentState === 'Deep Focus' || currentState === 'Focusing') && (
                   <div 
                     className={`absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-3 sm:w-14 sm:h-4 rounded-full border border-dashed animate-spin pointer-events-none z-0 ${
@@ -580,7 +575,7 @@ export default function PetGarden({
                   />
                 )}
 
-                {/* 3D footprint shadow casting flat on the grass ground */}
+                {/* Footprint shadow */}
                 <span 
                   className="w-6 h-2 sm:w-8 sm:h-2.5 bg-black/25 rounded-full filter blur-[1px] absolute bottom-3.5 left-1/2 -translate-x-1/2 transition-transform duration-350 z-0 pointer-events-none"
                   style={{
@@ -610,7 +605,7 @@ export default function PetGarden({
                       {activeEmoji}
                     </div>
                     
-                    {/* Emotion and activity speech bubble bubbles */}
+                    {/* Emotion speech bubble */}
                     {emotionBubble && (
                       <motion.span 
                         className={`absolute -top-3.5 -right-2 text-[10px] font-extrabold px-1.5 py-0.5 border-2 shadow-xs pointer-events-none flex items-center justify-center ${
@@ -626,13 +621,13 @@ export default function PetGarden({
                     )}
                   </div>
 
-                  {/* Dynamic Patient Name tag */}
+                  {/* Pet Name tag */}
                   <span className="text-[8px] sm:text-[10px] font-extrabold text-slate-900 bg-white px-1.5 py-0.5 border-2 border-teal-300 mt-1 z-10">
                     {p.name}
                     <span className="text-slate-600 font-bold pl-1">lv.{p.level + 1}</span>
                   </span>
                   
-                  {/* Visual Level XP mini indicator */}
+                  {/* XP indicator */}
                   <div className="w-10 sm:w-12 h-1 bg-slate-200 border border-slate-300 mt-1 overflow-hidden z-20">
                     <div className="bg-teal-600 h-full transition-all duration-500" style={{ width: `${p.xp}%` }}></div>
                   </div>
@@ -648,6 +643,8 @@ export default function PetGarden({
         {pets.map((p) => {
           const s = Math.min(p.stages.length - 1, p.level);
           const activeEmoji = p.locked ? '🔒' : p.stages[s];
+          const unlockCost = p.unlockCost ?? getPetUnlockCost(p.id);
+          const canUnlock = points >= unlockCost;
 
           return (
             <div 
@@ -703,26 +700,26 @@ export default function PetGarden({
                       onClick={() => handleFeedPet(p.id)}
                       className="w-full text-xs font-extrabold py-2.5 px-4 text-teal-950 bg-teal-100 border-2 border-teal-300 hover:bg-teal-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      🌱 Gieo mầm hạt giống (-15 đ)
+                      🌱 Gieo mầm hạt giống (-{FEED_COST} đ)
                     </button>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     <div className="text-xs text-slate-500 flex items-center gap-1 justify-center py-1 font-bold">
                       <TrendingUp className="w-3.5 h-3.5 text-teal-600" />
-                      Tích lũy điểm tập trung để giải cứu
+                      Yêu cầu mở khóa: <span className="font-extrabold text-slate-900">{unlockCost} Focus Pts</span>
                     </div>
                     <button
                       id={`unlock-btn-${p.id}`}
                       onClick={() => handleUnlockPet(p.id)}
-                      disabled={points < 180}
+                      disabled={!canUnlock}
                       className={`w-full text-xs font-extrabold py-2.5 px-4 flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                        points >= 180
+                        canUnlock
                           ? 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400'
                           : 'bg-slate-100 text-slate-400 border-2 border-slate-200 cursor-not-allowed'
                       }`}
                     >
-                      🌟 Giải cứu ngay (-180 đ)
+                      🌟 Giải cứu ngay (-{unlockCost} đ)
                     </button>
                   </div>
                 )}

@@ -28,6 +28,17 @@ export interface Pet {
   stages: string[]; // Emojis representing progression (Egg, Baby, Mature, Legend)
   color: string;
   description: string;
+  unlockCost?: number;
+}
+
+export interface ZooItem {
+  id: string;
+  name: string;
+  type: 'food' | 'decor';
+  icon: string;
+  cost: number;
+  xpGain?: number;
+  description: string;
 }
 
 export interface BrainwaveStats {
@@ -36,3 +47,4 @@ export interface BrainwaveStats {
   neutralPct: number;
   distractedPct: number;
 }
+

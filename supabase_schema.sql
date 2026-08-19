@@ -9,7 +9,7 @@ create table if not exists public.profiles (
   role text default 'user' check (role in ('admin', 'user')),
   full_name text,
   adhd_type text default 'Thể Inattentive',
-  points integer default 120,
+  points integer default 0,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
@@ -111,7 +111,7 @@ begin
     default_role,
     coalesce(new.raw_user_meta_data->>'full_name', 'Người dùng mới'),
     coalesce(new.raw_user_meta_data->>'adhd_type', 'Thể Inattentive'),
-    120
+    0
   );
 
   -- Insert 6 default pets (Starter pet unlocked at level 0, others locked/sleeping)
